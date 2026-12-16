@@ -1,10 +1,9 @@
 import { carregarConfiguracao } from './config.js';
 import { somarParte, calcularResultado } from './calculos.js';
+import { iniciarFoto } from './foto.js';
 
 const elementos = {
   status: document.querySelector('#status-config'),
-  nomeCliente: document.querySelector('#nome-cliente'),
-  resumoCliente: document.querySelector('#resumo-cliente'),
   etapa: document.querySelector('#etapa'),
   tituloParte: document.querySelector('#titulo-parte'),
   listaTracos: document.querySelector('#lista-tracos'),
@@ -336,17 +335,11 @@ function mostrarResultado() {
   elementos.tituloResultado.focus();
 }
 
-// ---------- Cliente ----------
-
-// Mostra o nome da cliente no título do bloco que abre e fecha.
-function atualizarResumoCliente() {
-  const nome = elementos.nomeCliente.value.trim();
-  elementos.resumoCliente.textContent = nome ? `Cliente: ${nome}` : 'Cliente e anamnese';
-}
-
 // ---------- Início ----------
 
 async function iniciar() {
+  iniciarFoto(); // a foto funciona mesmo se a configuração falhar
+
   try {
     const { dados, origem } = await carregarConfiguracao();
     config = dados;
@@ -361,7 +354,6 @@ async function iniciar() {
 
   pontos = criarPontosZerados();
 
-  elementos.nomeCliente.addEventListener('input', atualizarResumoCliente);
   elementos.botaoAnterior.addEventListener('click', () => irParaParte(indiceParte - 1));
   elementos.botaoProxima.addEventListener('click', () => {
     if (ehUltimaParte()) {

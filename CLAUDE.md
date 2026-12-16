@@ -35,8 +35,13 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   O número fica em js/anamnese.js.
 - Futuro: publicar o projeto (GitHub Pages) para a cliente receber o link.
 - Futuro (talvez): guardar as anamneses num serviço. São dados de saúde (LGPD).
-- Painel (index.html): no topo, bloco que abre e fecha com o nome da cliente
-  e as anotações da anamnese (a analista digita o que for relevante).
+- Painel (index.html), estrutura do layout da analista: topo com a marca
+  (sinal "A" + "Análise Corporal"), abertura, cartão "Informações da pessoa"
+  (nome + um campo por assunto da anamnese, a analista digita o que for
+  relevante) e cartão "Foto de rosto" (só na tela, não é salva nem enviada).
+- Botões "Rascunho salvo / Voltar / Salvar análise" existem no topo, mas ficam
+  escondidos (hidden) até criarmos a função de salvar.
+- Menu (barra lateral) só quando houver outras telas.
 - Pontuação por etapas: uma parte do corpo por tela. Em cada parte, cada traço
   mostra o guia e uma caixinha de 0 a 10. O guia tem três camadas:
   guia[parte][traco] = { formato, sensacao, expressao } ("formato" = o que observar).
@@ -85,3 +90,4 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   O exemplo.json usa só textos de exemplo.
 - Nunca use nomes ou dados de clientes reais. Use clientes fictícios.
 - Nunca adicione config/real.json ao Git.
+- Nunca coloque o nome da analista no projeto (nem no topo, nem no título).

@@ -13,29 +13,113 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+  <!-- Topo com a marca -->
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="marca">
+        <span class="marca-sinal" aria-hidden="true">A</span>
+        <p class="marca-nome">Análise Corporal</p>
+      </div>
+
+      <!-- Escondido até existir a função de salvar -->
+      <div class="topo-acoes" hidden>
+        <span class="estado-rascunho" role="status">Rascunho salvo</span>
+        <button type="button" class="botao botao-secundario">Voltar</button>
+        <button type="button" class="botao">Salvar análise</button>
+      </div>
+    </div>
+  </header>
+
   <main class="conteudo">
-    <h1>Análise corporal</h1>
+    <!-- Abertura -->
+    <div class="abertura">
+      <p class="sobretitulo">Registro da análise</p>
+      <h1>Cliente e material de referência</h1>
+      <p class="dica">Consulte a anamnese e a foto enquanto percorre cada região e pontua os traços.</p>
+      <!-- role="status" faz leitores de tela anunciarem quando o texto muda -->
+      <p id="status-config" class="status" role="status">Carregando configuração...</p>
+    </div>
 
-    <!-- role="status" faz leitores de tela anunciarem quando o texto muda -->
-    <p id="status-config" class="status" role="status">Carregando configuração...</p>
+    <!-- Contexto: anamnese e foto -->
+    <section class="contexto" aria-label="Cliente">
+      <article class="cartao" aria-labelledby="titulo-pessoa">
+        <h2 id="titulo-pessoa">Informações da pessoa</h2>
 
-    <!-- Bloco que abre e fecha com os dados da cliente -->
-    <details class="cartao cliente" open>
-      <summary id="resumo-cliente">Cliente e anamnese</summary>
+        <!-- O nome fica sempre visível -->
+        <div class="campo">
+          <label for="nome-cliente">Nome da cliente</label>
+          <input id="nome-cliente" type="text" autocomplete="off">
+        </div>
 
-      <div class="campo">
-        <label for="nome-cliente">Nome da cliente</label>
-        <input id="nome-cliente" type="text" autocomplete="off">
-      </div>
+        <!-- Só a anamnese abre e fecha: clique no título. Para começar aberta, use <details open> -->
+        <details class="recolhivel">
+          <summary class="recolhivel-titulo">
+            <h3>Anamnese</h3>
+            <span class="seta" aria-hidden="true"></span>
+          </summary>
 
-      <div class="campo">
-        <label for="anotacoes-anamnese">Pontos relevantes da anamnese</label>
-        <p id="dica-anamnese" class="dica">
-          Anote as respostas "Sim" e os detalhes que importam para a análise.
-        </p>
-        <textarea id="anotacoes-anamnese" rows="5" aria-describedby="dica-anamnese"></textarea>
-      </div>
-    </details>
+        <p class="dica recolhivel-dica">Anote só o que for relevante.</p>
+
+        <div class="respostas">
+          <div class="resposta">
+            <label for="anamnese-procedimentos">Procedimentos ou cirurgias</label>
+            <textarea id="anamnese-procedimentos" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-oculos">Óculos ou lentes</label>
+            <textarea id="anamnese-oculos" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-aparelho">Aparelho ortodôntico</label>
+            <textarea id="anamnese-aparelho" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-facetas">Facetas, lentes dentárias ou implantes</label>
+            <textarea id="anamnese-facetas" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-peso">Mudança de peso</label>
+            <textarea id="anamnese-peso" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-atividade">Atividade física</label>
+            <textarea id="anamnese-atividade" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta">
+            <label for="anamnese-gestante">Gestante</label>
+            <textarea id="anamnese-gestante" class="campo-curto"></textarea>
+          </div>
+          <div class="resposta resposta-larga">
+            <label for="anamnese-observacoes">Observações</label>
+            <textarea id="anamnese-observacoes"></textarea>
+          </div>
+        </div>
+        </details>
+      </article>
+
+      <article class="cartao" aria-labelledby="titulo-foto">
+        <div class="cartao-cabecalho">
+          <h2 id="titulo-foto">Foto de rosto</h2>
+          <button type="button" id="botao-ampliar-foto" class="botao-texto" hidden>Ampliar</button>
+        </div>
+
+        <div class="foto-moldura">
+          <img id="foto-cliente" alt="Foto de rosto da cliente" hidden>
+          <p id="foto-vazia" class="dica">Nenhuma foto escolhida</p>
+        </div>
+
+        <!-- O campo de arquivo fica escondido; o botão abre a escolha -->
+        <input type="file" id="arquivo-foto" accept="image/*" hidden>
+        <button type="button" id="botao-escolher-foto" class="botao botao-secundario botao-foto">Escolher foto</button>
+        <p class="dica nota-foto">A foto não é salva nem enviada: some ao fechar a página.</p>
+      </article>
+    </section>
+
+    <!-- Foto ampliada -->
+    <dialog id="dialogo-foto" class="dialogo-foto" aria-label="Foto de rosto ampliada">
+      <img id="foto-ampliada" alt="Foto de rosto da cliente, ampliada">
+      <button type="button" id="botao-fechar-foto" class="botao botao-secundario">Fechar</button>
+    </dialog>
 
     <!-- Etapa: uma parte do corpo por vez. O conteúdo é montado pelo app.js -->
     <section id="etapa" class="etapa" aria-labelledby="titulo-parte" hidden>
