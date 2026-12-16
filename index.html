@@ -137,6 +137,9 @@
       <!-- Abas das regiões -->
       <div id="abas-regioes" class="abas-regioes" role="tablist" aria-label="Regiões do corpo"></div>
 
+      <!-- Área de trabalho: cartão da região e, ao lado, o Mapa de Caracteres -->
+      <div class="area-trabalho">
+
       <!-- Cartão da região aberta -->
       <article id="cartao-regiao" class="cartao cartao-regiao" role="tabpanel">
         <div class="cartao-cabecalho">
@@ -226,6 +229,25 @@
           <p class="dica">Confirmar fica disponível quando a soma der 10.</p>
         </section>
       </article>
+
+      <!-- Mapa de Caracteres: só conta as regiões completas (soma 10) -->
+      <aside class="cartao mapa" aria-labelledby="titulo-mapa">
+        <h3 id="titulo-mapa">Mapa de Caracteres</h3>
+        <p class="dica">Conta só as regiões completas.</p>
+
+        <ul id="mapa-linhas" class="mapa-linhas"></ul>
+
+        <div class="mapa-total">
+          <span>Total registrado</span>
+          <strong id="mapa-total">0 de 60</strong>
+        </div>
+
+        <p class="dica mapa-nota">
+          Porcentagem sobre 60 pontos (10 por região). Ao terminar as 6 regiões,
+          os números são os mesmos do resultado.
+        </p>
+      </aside>
+      </div>
     </section>
 
     <!-- Resultado: gráfico de barras e totais, da maior para a menor porcentagem -->

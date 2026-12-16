@@ -660,10 +660,98 @@ textarea.campo-curto {
   color: var(--success-700);
 }
 
-/* Cartão da região */
-.cartao-regiao {
+/* Área de trabalho: cartão da região + Mapa de Caracteres */
+.area-trabalho {
+  display: grid;
+  gap: var(--space-4);
   margin-top: var(--space-4);
 }
+
+/* ---------- Mapa de Caracteres ---------- */
+.mapa h3 {
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.mapa > .dica {
+  margin-top: var(--space-1);
+}
+
+.mapa-linhas {
+  list-style: none;
+  margin-top: var(--space-3);
+}
+
+/* Letra, nome e valor na mesma linha; a barra embaixo */
+.mapa-linha {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--sand-300);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mapa-letra {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mapa-valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mapa-barra {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--sand-200);
+  overflow: hidden;
+}
+
+.mapa-barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background-color: var(--cor-traco);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mapa-barra span {
+    transition: width 0.3s ease;
+  }
+}
+
+.mapa-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--navy-100);
+  font-size: 14px;
+  color: var(--navy-700);
+}
+
+.mapa-total strong {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mapa-nota {
+  margin-top: var(--space-3);
+}
+
+/* Cartão da região */
 
 .cartao-regiao .cartao-cabecalho h3 {
   margin-top: var(--space-1);
@@ -1044,6 +1132,20 @@ textarea.campo-curto {
 
   .rodape-regiao .botao {
     width: auto;
+  }
+}
+
+/* ---------- Telas a partir de 1200px: Mapa de Caracteres ao lado ---------- */
+@media (min-width: 1200px) {
+  .area-trabalho {
+    grid-template-columns: minmax(0, 1fr) var(--map-width);
+    align-items: start;
+  }
+
+  /* O mapa fica preso no alto enquanto a página rola */
+  .mapa {
+    position: sticky;
+    top: var(--space-4);
   }
 }
 

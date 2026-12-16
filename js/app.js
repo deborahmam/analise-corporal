@@ -3,6 +3,7 @@ import { somarParte, situacaoDaParte } from './calculos.js';
 import { iniciarFoto } from './foto.js';
 import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
 import { desenharResultado } from './resultado.js';
+import { montarMapa, atualizarMapa } from './mapa.js';
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -90,6 +91,7 @@ function definirPonto(idTraco, texto) {
   atualizarNotas();
   atualizarSoma();
   atualizarAbasRegioes();
+  atualizarMapa(config, pontos);
   if (!elementos.revisao.hidden) atualizarRevisao();
 }
 
@@ -458,6 +460,8 @@ async function iniciar() {
   montarGradeNotas();
   montarRevisao();
   montarLateralidade();
+  montarMapa(config);
+  atualizarMapa(config, pontos);
 
   elementos.botaoAnterior.addEventListener('click', () => {
     tentarIrPara(indiceParte - 1);

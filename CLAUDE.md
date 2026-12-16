@@ -53,6 +53,9 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Lateralidade em Olhos, Boca e Tronco ("lateralidade": true no JSON):
   é evidente? (Sim/Não) > qual lado? (Direito/Esquerdo) > qual traço?
 - Não existe campo "Observações da analista" por região.
+- Mapa de Caracteres (js/mapa.js): ao lado do cartão a partir de 1200px.
+  Ordem fixa E, O, P, M, R. Conta só as regiões completas (soma 10).
+  Porcentagem sempre sobre 60, igual ao resultado final.
 - Os 5 traços NÃO têm faixas. Faixas (Super baixa, Baixa, Moderada, Alta,
   Super alta) existem só nos indicadores extras (ex.: ambição, dependência
   emocional), que ainda vão ser criados.
@@ -81,8 +84,8 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   de 1200px, anamnese e foto lado a lado a partir de 1100px, uma coluna até 679px.
 
 ## Próximas etapas (combinadas com a analista)
-- Feitas: A (visual), B (topo, anamnese, foto), C (abas, notas, revisão, lateralidade).
-- D: Mapa de Caracteres.
+- Feitas: A (visual), B (topo, anamnese, foto), C (abas, notas, revisão,
+  lateralidade), D (Mapa de Caracteres).
 - Menu (barra lateral) quando houver outras telas.
 - E: outros resultados (lateralidade, ordens de resposta, polaridades,
   necessidades básicas, ambição, dependência emocional) com faixas.
