@@ -1,0 +1,8 @@
+# Textos reais do método: nunca vão para o Git
+config/real.json
+
+# Arquivo automático do Mac
+.DS_Store
+
+# Materiais do método (PDFs): não vão para o Git
+docs/

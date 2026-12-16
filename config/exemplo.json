@@ -1,0 +1,71 @@
+{
+  "pontosPorParte": 10,
+
+  "tracos": [
+    { "id": "esquizoide", "nome": "Esquizoide", "descricao": "Exemplo: descrição do traço Esquizoide" },
+    { "id": "oral", "nome": "Oral", "descricao": "Exemplo: descrição do traço Oral" },
+    { "id": "psicopata", "nome": "Psicopata", "descricao": "Exemplo: descrição do traço Psicopata" },
+    { "id": "masoquista", "nome": "Masoquista", "descricao": "Exemplo: descrição do traço Masoquista" },
+    { "id": "rigido", "nome": "Rígido", "descricao": "Exemplo: descrição do traço Rígido" }
+  ],
+
+  "partes": [
+    { "id": "cabeca", "nome": "Cabeça" },
+    { "id": "olhos", "nome": "Olhos" },
+    { "id": "boca", "nome": "Boca" },
+    { "id": "tronco", "nome": "Tronco" },
+    { "id": "quadril", "nome": "Quadril" },
+    { "id": "pernas", "nome": "Pernas" }
+  ],
+
+  "faixas": [
+    { "ate": 20, "nome": "Exemplo: faixa baixa" },
+    { "ate": 40, "nome": "Exemplo: faixa média" },
+    { "ate": 100, "nome": "Exemplo: faixa alta" }
+  ],
+
+  "guia": {
+    "cabeca": {
+      "esquizoide": "Exemplo: formato da cabeça para o traço Esquizoide",
+      "oral": "Exemplo: formato da cabeça para o traço Oral",
+      "psicopata": "Exemplo: formato da cabeça para o traço Psicopata",
+      "masoquista": "Exemplo: formato da cabeça para o traço Masoquista",
+      "rigido": "Exemplo: formato da cabeça para o traço Rígido"
+    },
+    "olhos": {
+      "esquizoide": "Exemplo: olhos para o traço Esquizoide",
+      "oral": "Exemplo: olhos para o traço Oral",
+      "psicopata": "Exemplo: olhos para o traço Psicopata",
+      "masoquista": "Exemplo: olhos para o traço Masoquista",
+      "rigido": "Exemplo: olhos para o traço Rígido"
+    },
+    "boca": {
+      "esquizoide": "Exemplo: boca para o traço Esquizoide",
+      "oral": "Exemplo: boca para o traço Oral",
+      "psicopata": "Exemplo: boca para o traço Psicopata",
+      "masoquista": "Exemplo: boca para o traço Masoquista",
+      "rigido": "Exemplo: boca para o traço Rígido"
+    },
+    "tronco": {
+      "esquizoide": "Exemplo: tronco para o traço Esquizoide",
+      "oral": "Exemplo: tronco para o traço Oral",
+      "psicopata": "Exemplo: tronco para o traço Psicopata",
+      "masoquista": "Exemplo: tronco para o traço Masoquista",
+      "rigido": "Exemplo: tronco para o traço Rígido"
+    },
+    "quadril": {
+      "esquizoide": "Exemplo: quadril para o traço Esquizoide",
+      "oral": "Exemplo: quadril para o traço Oral",
+      "psicopata": "Exemplo: quadril para o traço Psicopata",
+      "masoquista": "Exemplo: quadril para o traço Masoquista",
+      "rigido": "Exemplo: quadril para o traço Rígido"
+    },
+    "pernas": {
+      "esquizoide": "Exemplo: pernas para o traço Esquizoide",
+      "oral": "Exemplo: pernas para o traço Oral",
+      "psicopata": "Exemplo: pernas para o traço Psicopata",
+      "masoquista": "Exemplo: pernas para o traço Masoquista",
+      "rigido": "Exemplo: pernas para o traço Rígido"
+    }
+  }
+}
