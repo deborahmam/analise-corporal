@@ -245,7 +245,11 @@ h3 {
   margin-top: 0.35rem;
 }
 
-.guia.vazio {
+.guia p + p {
+  margin-top: 0.35rem;
+}
+
+.guia .vazio {
   color: var(--cor-texto-suave);
   font-style: italic;
 }
@@ -308,6 +312,31 @@ h3 {
   margin-top: var(--espaco);
 }
 
+/* O Chart.js ocupa a altura desta caixa */
+.grafico-container {
+  position: relative;
+  height: 300px;
+  margin-top: 0.75rem;
+}
+
+#resultado h3 {
+  margin-top: var(--espaco);
+}
+
+.lista-resultado li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Quadradinho com a cor do traço */
+.marcador {
+  flex-shrink: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+}
+
 /* Telas maiores: um pouco mais de respiro */
 @media (min-width: 48rem) {
   .conteudo {
@@ -321,5 +350,9 @@ h3 {
   .botao {
     width: auto;
     justify-self: start;
+  }
+
+  .grafico-container {
+    height: 360px;
   }
 }

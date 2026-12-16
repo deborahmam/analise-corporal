@@ -1,5 +1,5 @@
 import { carregarConfiguracao } from './config.js';
-import { somarParte, totalDoTraco, calcularPorcentagem } from './calculos.js';
+import { somarParte, calcularResultado } from './calculos.js';
 
 const elementos = {
   status: document.querySelector('#status-config'),
@@ -14,6 +14,8 @@ const elementos = {
   resultado: document.querySelector('#resultado'),
   tituloResultado: document.querySelector('#titulo-resultado'),
   listaResultado: document.querySelector('#lista-resultado'),
+  grafico: document.querySelector('#grafico'),
+  avisoGrafico: document.querySelector('#aviso-grafico'),
   botaoVoltar: document.querySelector('#botao-voltar'),
 };
 
@@ -60,6 +62,44 @@ function ehUltimaParte() {
 
 // ---------- Tela da etapa ----------
 
+// As três camadas do guia, na ordem em que aparecem na tela.
+const CAMADAS_DO_GUIA = [
+  { chave: 'formato', rotulo: 'O que observar' },
+  { chave: 'sensacao', rotulo: 'Sensação' },
+  { chave: 'expressao', rotulo: 'Expressão' },
+];
+
+// Monta o bloco com formato, sensação e expressão desta parte para este traço.
+function criarGuia(parte, traco, idGuia) {
+  let textos = config.guia?.[parte.id]?.[traco.id] ?? {};
+  // Formato antigo (um texto só) vira só o "formato".
+  if (typeof textos === 'string') textos = { formato: textos };
+
+  const guia = document.createElement('div');
+  guia.id = idGuia;
+  guia.className = 'guia';
+
+  for (const camada of CAMADAS_DO_GUIA) {
+    const texto = textos[camada.chave];
+    if (!texto) continue; // camada vazia não aparece
+
+    const linha = document.createElement('p');
+    const rotulo = document.createElement('strong');
+    rotulo.textContent = `${camada.rotulo}: `;
+    linha.append(rotulo, texto);
+    guia.append(linha);
+  }
+
+  if (!guia.hasChildNodes()) {
+    const aviso = document.createElement('p');
+    aviso.className = 'vazio';
+    aviso.textContent = 'Texto ainda não preenchido.';
+    guia.append(aviso);
+  }
+
+  return guia;
+}
+
 function criarCartaoTraco(parte, traco) {
   const idCampo = `pontos-${parte.id}-${traco.id}`;
   const idGuia = `guia-${parte.id}-${traco.id}`;
@@ -70,14 +110,7 @@ function criarCartaoTraco(parte, traco) {
   const titulo = document.createElement('h3');
   titulo.textContent = traco.nome;
 
-  // Texto "o que observar" desta parte para este traço
-  const textoGuia = config.guia?.[parte.id]?.[traco.id];
-  const guia = document.createElement('p');
-  guia.id = idGuia;
-  guia.className = textoGuia ? 'guia' : 'guia vazio';
-  const rotuloGuia = document.createElement('strong');
-  rotuloGuia.textContent = 'O que observar: ';
-  guia.append(rotuloGuia, textoGuia || 'Texto ainda não preenchido.');
+  const guia = criarGuia(parte, traco, idGuia);
 
   const campo = document.createElement('div');
   campo.className = 'campo campo-pontos';
@@ -168,25 +201,120 @@ function irParaParte(novoIndice) {
   elementos.tituloParte.focus();
 }
 
-// ---------- Resultado (por enquanto, só os totais) ----------
+// ---------- Resultado ----------
 
-function mostrarResultado() {
-  const maximo = config.pontosPorParte * config.partes.length; // 60
+const COR_PADRAO = '#6b4e71'; // usada se um traço não tiver "cor" no JSON
+let grafico = null; // guardamos o gráfico para poder apagar e desenhar de novo
 
+function formatarPorcentagem(valor) {
+  return `${valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+}
+
+function lerCorDoCss(nome) {
+  return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+}
+
+// Plugin nosso: escreve a porcentagem em cima de cada barra.
+const pluginNumerosNasBarras = {
+  id: 'numerosNasBarras',
+  afterDatasetsDraw(graficoAtual) {
+    const { ctx } = graficoAtual;
+    const valores = graficoAtual.data.datasets[0].data;
+    const barras = graficoAtual.getDatasetMeta(0).data;
+
+    ctx.save();
+    ctx.fillStyle = lerCorDoCss('--cor-texto');
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    barras.forEach((barra, indice) => {
+      ctx.fillText(formatarPorcentagem(valores[indice]), barra.x, barra.y - 4);
+    });
+    ctx.restore();
+  },
+};
+
+function desenharGrafico(resultado) {
+  // O Chart.js vem da internet; sem conexão ele não carrega.
+  if (!window.Chart) {
+    elementos.avisoGrafico.hidden = false;
+    return;
+  }
+
+  if (grafico) grafico.destroy(); // apaga o anterior (ao voltar e corrigir)
+
+  const corTexto = lerCorDoCss('--cor-texto');
+  // Topo do eixo um pouco acima da maior barra, para caber o número.
+  const maiorPorcentagem = resultado[0].porcentagem;
+  const topoDoEixo = Math.min(100, Math.ceil((maiorPorcentagem + 5) / 10) * 10);
+
+  grafico = new window.Chart(elementos.grafico, {
+    type: 'bar', // barras verticais
+    data: {
+      labels: resultado.map((item) => item.traco.nome),
+      datasets: [{
+        label: 'Porcentagem',
+        data: resultado.map((item) => item.porcentagem),
+        backgroundColor: resultado.map((item) => item.traco.cor || COR_PADRAO),
+        borderRadius: 6,
+      }],
+    },
+    options: {
+      maintainAspectRatio: false,
+      layout: { padding: { top: 24 } },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: topoDoEixo,
+          ticks: { color: corTexto, callback: (valor) => `${valor}%` },
+        },
+        x: {
+          ticks: { color: corTexto },
+          grid: { display: false },
+        },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: (contexto) => formatarPorcentagem(contexto.parsed.y) },
+        },
+      },
+    },
+    plugins: [pluginNumerosNasBarras],
+  });
+
+  // Descrição do gráfico para leitores de tela.
+  const resumo = resultado
+    .map((item) => `${item.traco.nome} ${formatarPorcentagem(item.porcentagem)}`)
+    .join(', ');
+  elementos.grafico.setAttribute('aria-label', `Gráfico de barras: ${resumo}`);
+}
+
+function mostrarListaDeTotais(resultado) {
   elementos.listaResultado.replaceChildren(
-    ...config.tracos.map((traco) => {
-      const total = totalDoTraco(pontos, traco.id);
-      const porcentagem = calcularPorcentagem(total, maximo);
+    ...resultado.map(({ traco, total, porcentagem }) => {
       const item = document.createElement('li');
-      item.textContent =
-        `${traco.nome}: ${total} pontos · ` +
-        `${porcentagem.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+
+      const marcador = document.createElement('span');
+      marcador.className = 'marcador';
+      marcador.style.backgroundColor = traco.cor || COR_PADRAO;
+      marcador.setAttribute('aria-hidden', 'true');
+
+      item.append(marcador, `${traco.nome}: ${total} pontos · ${formatarPorcentagem(porcentagem)}`);
       return item;
     })
   );
+}
+
+function mostrarResultado() {
+  const maximo = config.pontosPorParte * config.partes.length; // 60
+  const resultado = calcularResultado(config.tracos, pontos, maximo);
 
   elementos.etapa.hidden = true;
-  elementos.resultado.hidden = false;
+  elementos.resultado.hidden = false; // precisa estar visível antes de desenhar
+
+  desenharGrafico(resultado);
+  mostrarListaDeTotais(resultado);
   elementos.tituloResultado.focus();
 }
 

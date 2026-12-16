@@ -38,10 +38,13 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Painel (index.html): no topo, bloco que abre e fecha com o nome da cliente
   e as anotações da anamnese (a analista digita o que for relevante).
 - Pontuação por etapas: uma parte do corpo por tela. Em cada parte, cada traço
-  mostra o texto "o que observar" (campo guia) e uma caixinha de 0 a 10.
+  mostra o guia e uma caixinha de 0 a 10. O guia tem três camadas:
+  guia[parte][traco] = { formato, sensacao, expressao } ("formato" = o que observar).
   "Próxima" só funciona quando a parte soma 10; "Anterior" sempre funciona.
 - O método não tem faixas.
-- Gráfico de barras (Chart.js) com a porcentagem de cada traço.
+- Gráfico de barras VERTICAIS (Chart.js) com a porcentagem de cada traço,
+  da maior para a menor, com o número escrito em cima de cada barra.
+  Uma cor por traço, no campo "cor" de cada traço no JSON.
 - Uma análise por vez: nada é salvo, ao fechar a página os dados somem.
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.

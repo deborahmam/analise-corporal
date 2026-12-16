@@ -15,3 +15,15 @@ export function totalDoTraco(pontos, idTraco) {
 export function calcularPorcentagem(total, maximo) {
   return (total / maximo) * 100;
 }
+
+// Lista dos traços com total e porcentagem, da maior para a menor.
+// No empate, mantém a ordem fixa dos traços (o sort do JavaScript não troca
+// a ordem de itens iguais).
+export function calcularResultado(tracos, pontos, maximo) {
+  return tracos
+    .map((traco) => {
+      const total = totalDoTraco(pontos, traco.id);
+      return { traco, total, porcentagem: calcularPorcentagem(total, maximo) };
+    })
+    .sort((a, b) => b.total - a.total);
+}

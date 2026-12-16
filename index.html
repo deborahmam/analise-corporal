@@ -51,10 +51,19 @@
       </div>
     </section>
 
-    <!-- Resultado: por enquanto só os totais. O gráfico vem na próxima etapa -->
+    <!-- Resultado: gráfico de barras e totais, da maior para a menor porcentagem -->
     <section id="resultado" class="cartao" aria-labelledby="titulo-resultado" hidden>
-      <h2 id="titulo-resultado" tabindex="-1">Totais por traço</h2>
-      <ul id="lista-resultado" class="lista-resultado"></ul>
+      <h2 id="titulo-resultado" tabindex="-1">Resultado</h2>
+
+      <div class="grafico-container">
+        <canvas id="grafico" role="img" aria-label="Gráfico de barras com a porcentagem de cada traço"></canvas>
+      </div>
+      <p id="aviso-grafico" class="status erro" hidden>
+        Não foi possível carregar o gráfico. Confira a conexão com a internet.
+      </p>
+
+      <h3>Totais por traço</h3>
+      <ol id="lista-resultado" class="lista-resultado"></ol>
       <button type="button" id="botao-voltar" class="botao botao-secundario">← Voltar e corrigir</button>
     </section>
   </main>

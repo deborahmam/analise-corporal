@@ -1,65 +1,225 @@
 {
   "pontosPorParte": 10,
-
   "tracos": [
-    { "id": "esquizoide", "nome": "Esquizoide", "descricao": "Exemplo: descrição do traço Esquizoide" },
-    { "id": "oral", "nome": "Oral", "descricao": "Exemplo: descrição do traço Oral" },
-    { "id": "psicopata", "nome": "Psicopata", "descricao": "Exemplo: descrição do traço Psicopata" },
-    { "id": "masoquista", "nome": "Masoquista", "descricao": "Exemplo: descrição do traço Masoquista" },
-    { "id": "rigido", "nome": "Rígido", "descricao": "Exemplo: descrição do traço Rígido" }
+    {
+      "id": "esquizoide",
+      "nome": "Esquizoide",
+      "cor": "#4a6fa5",
+      "descricao": "Exemplo: descrição do traço Esquizoide"
+    },
+    {
+      "id": "oral",
+      "nome": "Oral",
+      "cor": "#c0607a",
+      "descricao": "Exemplo: descrição do traço Oral"
+    },
+    {
+      "id": "psicopata",
+      "nome": "Psicopata",
+      "cor": "#b8741a",
+      "descricao": "Exemplo: descrição do traço Psicopata"
+    },
+    {
+      "id": "masoquista",
+      "nome": "Masoquista",
+      "cor": "#5e7d3a",
+      "descricao": "Exemplo: descrição do traço Masoquista"
+    },
+    {
+      "id": "rigido",
+      "nome": "Rígido",
+      "cor": "#6b4e71",
+      "descricao": "Exemplo: descrição do traço Rígido"
+    }
   ],
-
   "partes": [
-    { "id": "cabeca", "nome": "Cabeça" },
-    { "id": "olhos", "nome": "Olhos" },
-    { "id": "boca", "nome": "Boca" },
-    { "id": "tronco", "nome": "Tronco" },
-    { "id": "quadril", "nome": "Quadril" },
-    { "id": "pernas", "nome": "Pernas" }
+    {
+      "id": "cabeca",
+      "nome": "Cabeça"
+    },
+    {
+      "id": "olhos",
+      "nome": "Olhos"
+    },
+    {
+      "id": "boca",
+      "nome": "Boca"
+    },
+    {
+      "id": "tronco",
+      "nome": "Tronco"
+    },
+    {
+      "id": "quadril",
+      "nome": "Quadril"
+    },
+    {
+      "id": "pernas",
+      "nome": "Pernas"
+    }
   ],
-
   "guia": {
     "cabeca": {
-      "esquizoide": "Exemplo: formato da cabeça para o traço Esquizoide",
-      "oral": "Exemplo: formato da cabeça para o traço Oral",
-      "psicopata": "Exemplo: formato da cabeça para o traço Psicopata",
-      "masoquista": "Exemplo: formato da cabeça para o traço Masoquista",
-      "rigido": "Exemplo: formato da cabeça para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de cabeça para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de cabeça para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de cabeça para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de cabeça para o traço Oral",
+        "sensacao": "Exemplo: sensação de cabeça para o traço Oral",
+        "expressao": "Exemplo: expressão de cabeça para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de cabeça para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de cabeça para o traço Psicopata",
+        "expressao": "Exemplo: expressão de cabeça para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de cabeça para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de cabeça para o traço Masoquista",
+        "expressao": "Exemplo: expressão de cabeça para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de cabeça para o traço Rígido",
+        "sensacao": "Exemplo: sensação de cabeça para o traço Rígido",
+        "expressao": "Exemplo: expressão de cabeça para o traço Rígido"
+      }
     },
     "olhos": {
-      "esquizoide": "Exemplo: olhos para o traço Esquizoide",
-      "oral": "Exemplo: olhos para o traço Oral",
-      "psicopata": "Exemplo: olhos para o traço Psicopata",
-      "masoquista": "Exemplo: olhos para o traço Masoquista",
-      "rigido": "Exemplo: olhos para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de olhos para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de olhos para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de olhos para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de olhos para o traço Oral",
+        "sensacao": "Exemplo: sensação de olhos para o traço Oral",
+        "expressao": "Exemplo: expressão de olhos para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de olhos para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de olhos para o traço Psicopata",
+        "expressao": "Exemplo: expressão de olhos para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de olhos para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de olhos para o traço Masoquista",
+        "expressao": "Exemplo: expressão de olhos para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de olhos para o traço Rígido",
+        "sensacao": "Exemplo: sensação de olhos para o traço Rígido",
+        "expressao": "Exemplo: expressão de olhos para o traço Rígido"
+      }
     },
     "boca": {
-      "esquizoide": "Exemplo: boca para o traço Esquizoide",
-      "oral": "Exemplo: boca para o traço Oral",
-      "psicopata": "Exemplo: boca para o traço Psicopata",
-      "masoquista": "Exemplo: boca para o traço Masoquista",
-      "rigido": "Exemplo: boca para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de boca para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de boca para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de boca para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de boca para o traço Oral",
+        "sensacao": "Exemplo: sensação de boca para o traço Oral",
+        "expressao": "Exemplo: expressão de boca para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de boca para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de boca para o traço Psicopata",
+        "expressao": "Exemplo: expressão de boca para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de boca para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de boca para o traço Masoquista",
+        "expressao": "Exemplo: expressão de boca para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de boca para o traço Rígido",
+        "sensacao": "Exemplo: sensação de boca para o traço Rígido",
+        "expressao": "Exemplo: expressão de boca para o traço Rígido"
+      }
     },
     "tronco": {
-      "esquizoide": "Exemplo: tronco para o traço Esquizoide",
-      "oral": "Exemplo: tronco para o traço Oral",
-      "psicopata": "Exemplo: tronco para o traço Psicopata",
-      "masoquista": "Exemplo: tronco para o traço Masoquista",
-      "rigido": "Exemplo: tronco para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de tronco para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de tronco para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de tronco para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de tronco para o traço Oral",
+        "sensacao": "Exemplo: sensação de tronco para o traço Oral",
+        "expressao": "Exemplo: expressão de tronco para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de tronco para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de tronco para o traço Psicopata",
+        "expressao": "Exemplo: expressão de tronco para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de tronco para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de tronco para o traço Masoquista",
+        "expressao": "Exemplo: expressão de tronco para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de tronco para o traço Rígido",
+        "sensacao": "Exemplo: sensação de tronco para o traço Rígido",
+        "expressao": "Exemplo: expressão de tronco para o traço Rígido"
+      }
     },
     "quadril": {
-      "esquizoide": "Exemplo: quadril para o traço Esquizoide",
-      "oral": "Exemplo: quadril para o traço Oral",
-      "psicopata": "Exemplo: quadril para o traço Psicopata",
-      "masoquista": "Exemplo: quadril para o traço Masoquista",
-      "rigido": "Exemplo: quadril para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de quadril para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de quadril para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de quadril para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de quadril para o traço Oral",
+        "sensacao": "Exemplo: sensação de quadril para o traço Oral",
+        "expressao": "Exemplo: expressão de quadril para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de quadril para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de quadril para o traço Psicopata",
+        "expressao": "Exemplo: expressão de quadril para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de quadril para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de quadril para o traço Masoquista",
+        "expressao": "Exemplo: expressão de quadril para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de quadril para o traço Rígido",
+        "sensacao": "Exemplo: sensação de quadril para o traço Rígido",
+        "expressao": "Exemplo: expressão de quadril para o traço Rígido"
+      }
     },
     "pernas": {
-      "esquizoide": "Exemplo: pernas para o traço Esquizoide",
-      "oral": "Exemplo: pernas para o traço Oral",
-      "psicopata": "Exemplo: pernas para o traço Psicopata",
-      "masoquista": "Exemplo: pernas para o traço Masoquista",
-      "rigido": "Exemplo: pernas para o traço Rígido"
+      "esquizoide": {
+        "formato": "Exemplo: formato de pernas para o traço Esquizoide",
+        "sensacao": "Exemplo: sensação de pernas para o traço Esquizoide",
+        "expressao": "Exemplo: expressão de pernas para o traço Esquizoide"
+      },
+      "oral": {
+        "formato": "Exemplo: formato de pernas para o traço Oral",
+        "sensacao": "Exemplo: sensação de pernas para o traço Oral",
+        "expressao": "Exemplo: expressão de pernas para o traço Oral"
+      },
+      "psicopata": {
+        "formato": "Exemplo: formato de pernas para o traço Psicopata",
+        "sensacao": "Exemplo: sensação de pernas para o traço Psicopata",
+        "expressao": "Exemplo: expressão de pernas para o traço Psicopata"
+      },
+      "masoquista": {
+        "formato": "Exemplo: formato de pernas para o traço Masoquista",
+        "sensacao": "Exemplo: sensação de pernas para o traço Masoquista",
+        "expressao": "Exemplo: expressão de pernas para o traço Masoquista"
+      },
+      "rigido": {
+        "formato": "Exemplo: formato de pernas para o traço Rígido",
+        "sensacao": "Exemplo: sensação de pernas para o traço Rígido",
+        "expressao": "Exemplo: expressão de pernas para o traço Rígido"
+      }
     }
   }
 }
