@@ -67,6 +67,10 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.
 - PDF de dois jeitos: botão de imprimir (CSS de impressão, "Salvar como PDF")
   e botão de baixar direto com jsPDF.
+- Ordem do PDF: introdução > tabela dos 5 traços (voz, fase, recurso, dor) >
+  gráfico > resumo de cada traço (resumo, características, necessidades,
+  atenção, nota), da maior para a menor porcentagem > texto "importante".
+  Esses textos só aparecem no PDF, não no painel.
 - Para testar, abrir com a extensão Live Server do VS Code (o fetch do JSON não funciona abrindo o arquivo direto).
 
 ## Visual

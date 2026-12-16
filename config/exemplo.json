@@ -1,32 +1,73 @@
 {
   "pontosPorParte": 10,
+  "introducao": [
+    "Exemplo: primeiro parágrafo da introdução da análise.",
+    "Exemplo: segundo parágrafo da introdução da análise."
+  ],
   "tracos": [
     {
       "id": "esquizoide",
       "nome": "Esquizoide",
-      "descricao": "Exemplo: descrição do traço Esquizoide"
+      "voz": "Exemplo: subtítulo do traço Esquizoide",
+      "fase": "Exemplo: fase do traço Esquizoide",
+      "recurso": "Exemplo: recurso do traço Esquizoide",
+      "dor": "Exemplo: dor do traço Esquizoide",
+      "resumo": "Exemplo: resumo do traço Esquizoide",
+      "caracteristicas": "Exemplo: características e recursos do traço Esquizoide.",
+      "necessidades": "Exemplo: necessidades do traço Esquizoide.",
+      "atencao": "Exemplo: pontos de atenção do traço Esquizoide."
     },
     {
       "id": "oral",
       "nome": "Oral",
-      "descricao": "Exemplo: descrição do traço Oral"
+      "voz": "Exemplo: subtítulo do traço Oral",
+      "fase": "Exemplo: fase do traço Oral",
+      "recurso": "Exemplo: recurso do traço Oral",
+      "dor": "Exemplo: dor do traço Oral",
+      "resumo": "Exemplo: resumo do traço Oral",
+      "caracteristicas": "Exemplo: características e recursos do traço Oral.",
+      "necessidades": "Exemplo: necessidades do traço Oral.",
+      "atencao": "Exemplo: pontos de atenção do traço Oral."
     },
     {
       "id": "psicopata",
       "nome": "Psicopata",
-      "descricao": "Exemplo: descrição do traço Psicopata"
+      "voz": "Exemplo: subtítulo do traço Psicopata",
+      "fase": "Exemplo: fase do traço Psicopata",
+      "recurso": "Exemplo: recurso do traço Psicopata",
+      "dor": "Exemplo: dor do traço Psicopata",
+      "resumo": "Exemplo: resumo do traço Psicopata",
+      "caracteristicas": "Exemplo: características e recursos do traço Psicopata.",
+      "necessidades": "Exemplo: necessidades do traço Psicopata.",
+      "atencao": "Exemplo: pontos de atenção do traço Psicopata.",
+      "nota": "Exemplo: nota sobre o nome do traço."
     },
     {
       "id": "masoquista",
       "nome": "Masoquista",
-      "descricao": "Exemplo: descrição do traço Masoquista"
+      "voz": "Exemplo: subtítulo do traço Masoquista",
+      "fase": "Exemplo: fase do traço Masoquista",
+      "recurso": "Exemplo: recurso do traço Masoquista",
+      "dor": "Exemplo: dor do traço Masoquista",
+      "resumo": "Exemplo: resumo do traço Masoquista",
+      "caracteristicas": "Exemplo: características e recursos do traço Masoquista.",
+      "necessidades": "Exemplo: necessidades do traço Masoquista.",
+      "atencao": "Exemplo: pontos de atenção do traço Masoquista."
     },
     {
       "id": "rigido",
       "nome": "Rígido",
-      "descricao": "Exemplo: descrição do traço Rígido"
+      "voz": "Exemplo: subtítulo do traço Rígido",
+      "fase": "Exemplo: fase do traço Rígido",
+      "recurso": "Exemplo: recurso do traço Rígido",
+      "dor": "Exemplo: dor do traço Rígido",
+      "resumo": "Exemplo: resumo do traço Rígido",
+      "caracteristicas": "Exemplo: características e recursos do traço Rígido.",
+      "necessidades": "Exemplo: necessidades do traço Rígido.",
+      "atencao": "Exemplo: pontos de atenção do traço Rígido."
     }
   ],
+  "importante": "Exemplo: aviso final sobre como ler as porcentagens.",
   "partes": [
     {
       "id": "cabeca",
