@@ -10,6 +10,7 @@
   --cor-borda-campo: #857b72;
   --cor-primaria-clara: #f1ebf2;
   --cor-erro: #b3261e;
+  --cor-sucesso: #1e6b3a;
 
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --espaco: 1rem;
@@ -210,6 +211,101 @@ textarea {
 .aviso a {
   color: var(--cor-primaria-escura);
   font-weight: 600;
+}
+
+/* ---------- Painel de pontuação ---------- */
+.cliente {
+  margin-top: var(--espaco);
+}
+
+.cliente summary {
+  font-weight: 600;
+  color: var(--cor-primaria-escura);
+  cursor: pointer;
+}
+
+.etapa {
+  margin-top: calc(var(--espaco) * 1.5);
+}
+
+.lista-tracos,
+.lista-resultado {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  color: var(--cor-primaria-escura);
+}
+
+.guia {
+  margin-top: 0.35rem;
+}
+
+.guia.vazio {
+  color: var(--cor-texto-suave);
+  font-style: italic;
+}
+
+.campo-pontos input {
+  width: 6rem;
+}
+
+.soma {
+  margin-top: var(--espaco);
+  font-weight: 600;
+}
+
+.soma.pendente {
+  color: var(--cor-texto-suave);
+}
+
+.soma.ok {
+  color: var(--cor-sucesso);
+}
+
+.soma.erro {
+  color: var(--cor-erro);
+}
+
+.navegacao {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--espaco);
+}
+
+.navegacao .botao {
+  flex: 1;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao-secundario {
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria-escura);
+  border: 1px solid var(--cor-primaria);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-primaria-clara);
+}
+
+.botao:disabled:hover {
+  background-color: var(--cor-primaria);
+}
+
+.botao-secundario:disabled:hover {
+  background-color: var(--cor-superficie);
+}
+
+#resultado .botao {
+  margin-top: var(--espaco);
 }
 
 /* Telas maiores: um pouco mais de respiro */

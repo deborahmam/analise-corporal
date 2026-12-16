@@ -18,6 +18,45 @@
 
     <!-- role="status" faz leitores de tela anunciarem quando o texto muda -->
     <p id="status-config" class="status" role="status">Carregando configuração...</p>
+
+    <!-- Bloco que abre e fecha com os dados da cliente -->
+    <details class="cartao cliente" open>
+      <summary id="resumo-cliente">Cliente e anamnese</summary>
+
+      <div class="campo">
+        <label for="nome-cliente">Nome da cliente</label>
+        <input id="nome-cliente" type="text" autocomplete="off">
+      </div>
+
+      <div class="campo">
+        <label for="anotacoes-anamnese">Pontos relevantes da anamnese</label>
+        <p id="dica-anamnese" class="dica">
+          Anote as respostas "Sim" e os detalhes que importam para a análise.
+        </p>
+        <textarea id="anotacoes-anamnese" rows="5" aria-describedby="dica-anamnese"></textarea>
+      </div>
+    </details>
+
+    <!-- Etapa: uma parte do corpo por vez. O conteúdo é montado pelo app.js -->
+    <section id="etapa" class="etapa" aria-labelledby="titulo-parte" hidden>
+      <h2 id="titulo-parte" tabindex="-1"></h2>
+
+      <ol id="lista-tracos" class="lista-tracos"></ol>
+
+      <p id="soma-parte" class="soma" role="status"></p>
+
+      <div class="navegacao">
+        <button type="button" id="botao-anterior" class="botao botao-secundario">← Anterior</button>
+        <button type="button" id="botao-proxima" class="botao">Próxima parte →</button>
+      </div>
+    </section>
+
+    <!-- Resultado: por enquanto só os totais. O gráfico vem na próxima etapa -->
+    <section id="resultado" class="cartao" aria-labelledby="titulo-resultado" hidden>
+      <h2 id="titulo-resultado" tabindex="-1">Totais por traço</h2>
+      <ul id="lista-resultado" class="lista-resultado"></ul>
+      <button type="button" id="botao-voltar" class="botao botao-secundario">← Voltar e corrigir</button>
+    </section>
   </main>
 </body>
 </html>

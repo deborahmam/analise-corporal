@@ -35,7 +35,12 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   O número fica em js/anamnese.js.
 - Futuro: publicar o projeto (GitHub Pages) para a cliente receber o link.
 - Futuro (talvez): guardar as anamneses num serviço. São dados de saúde (LGPD).
-- Tabela de pontuação: 6 partes (linhas) x 5 traços (colunas). O método não tem faixas.
+- Painel (index.html): no topo, bloco que abre e fecha com o nome da cliente
+  e as anotações da anamnese (a analista digita o que for relevante).
+- Pontuação por etapas: uma parte do corpo por tela. Em cada parte, cada traço
+  mostra o texto "o que observar" (campo guia) e uma caixinha de 0 a 10.
+  "Próxima" só funciona quando a parte soma 10; "Anterior" sempre funciona.
+- O método não tem faixas.
 - Gráfico de barras (Chart.js) com a porcentagem de cada traço.
 - Uma análise por vez: nada é salvo, ao fechar a página os dados somem.
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.
