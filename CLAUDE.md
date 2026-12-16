@@ -41,16 +41,44 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   mostra o guia e uma caixinha de 0 a 10. O guia tem três camadas:
   guia[parte][traco] = { formato, sensacao, expressao } ("formato" = o que observar).
   "Próxima" só funciona quando a parte soma 10; "Anterior" sempre funciona.
-- O método não tem faixas.
+- Os 5 traços NÃO têm faixas. Faixas (Super baixa, Baixa, Moderada, Alta,
+  Super alta) existem só nos indicadores extras (ex.: ambição, dependência
+  emocional), que ainda vão ser criados.
 - Gráfico de barras VERTICAIS (Chart.js) com a porcentagem de cada traço,
   da maior para a menor, com o número escrito em cima de cada barra.
-  Uma cor por traço, no campo "cor" de cada traço no JSON.
+  Cores dos traços nas variáveis --trait-* do CSS (não no JSON).
 - Uma análise por vez: nada é salvo, ao fechar a página os dados somem.
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.
 - PDF de dois jeitos: botão de imprimir (CSS de impressão, "Salvar como PDF")
   e botão de baixar direto com jsPDF.
 - Para testar, abrir com a extensão Live Server do VS Code (o fetch do JSON não funciona abrindo o arquivo direto).
+
+## Visual
+- Guia completo em docs/guia-visual.md (fora do Git). Siga o guia, mas as
+  decisões da analista acima valem mais que ele.
+- Sóbrio, azul-marinho e areia. Títulos em Cormorant Garamond (serifa só de
+  20px para cima), texto em Source Sans 3. Nenhum texto abaixo de 13px.
+- Use só as variáveis do :root em css/style.css. Nada de cor, espaço ou canto solto.
+- A cor do traço entra só como borda, filete ou barra (atributo data-traco).
+  Texto e letras dos traços sempre em --ink.
+- Dourado --gold-500 nunca como texto pequeno; texto dourado usa --gold-700.
+- Um botão primário por tela. Foco sempre visível. Contraste de texto de pelo menos 4,5:1.
+- O gráfico sempre mostra o nome e o valor de cada traço, além da cor.
+- Pontos de quebra: barra lateral fixa a partir de 960px, mapa ao lado a partir
+  de 1200px, anamnese e foto lado a lado a partir de 1100px, uma coluna até 679px.
+
+## Próximas etapas (combinadas com a analista)
+- B: barra lateral com menu (barra do topo no celular), cabeçalho, abertura e
+  cartão "Informações da pessoa" (anamnese digitada, no layout do guia).
+- C: abas dos traços, bloco "O que observar" com 3 caixas, grade de notas,
+  contador com selos. Botão de avançar SEMPRE ATIVO: se a soma não der 10,
+  abre o painel de revisão da soma.
+- D: Mapa de Caracteres.
+- E: outros resultados (lateralidade, ordens de resposta, polaridades,
+  necessidades básicas, ambição, dependência emocional) com faixas.
+  As fórmulas vêm da analista.
+- Depois: salvar análises.
 
 ## Nunca
 - Nunca copie textos reais do método para o código ou para o exemplo.json.

@@ -4,31 +4,26 @@
     {
       "id": "esquizoide",
       "nome": "Esquizoide",
-      "cor": "#4a6fa5",
       "descricao": "Exemplo: descrição do traço Esquizoide"
     },
     {
       "id": "oral",
       "nome": "Oral",
-      "cor": "#c0607a",
       "descricao": "Exemplo: descrição do traço Oral"
     },
     {
       "id": "psicopata",
       "nome": "Psicopata",
-      "cor": "#b8741a",
       "descricao": "Exemplo: descrição do traço Psicopata"
     },
     {
       "id": "masoquista",
       "nome": "Masoquista",
-      "cor": "#5e7d3a",
       "descricao": "Exemplo: descrição do traço Masoquista"
     },
     {
       "id": "rigido",
       "nome": "Rígido",
-      "cor": "#6b4e71",
       "descricao": "Exemplo: descrição do traço Rígido"
     }
   ],

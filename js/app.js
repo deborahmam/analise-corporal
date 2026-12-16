@@ -106,6 +106,7 @@ function criarCartaoTraco(parte, traco) {
 
   const cartao = document.createElement('li');
   cartao.className = 'cartao traco';
+  cartao.dataset.traco = traco.id; // liga o cartão à cor do traço no CSS
 
   const titulo = document.createElement('h3');
   titulo.textContent = traco.nome;
@@ -203,7 +204,15 @@ function irParaParte(novoIndice) {
 
 // ---------- Resultado ----------
 
-const COR_PADRAO = '#6b4e71'; // usada se um traço não tiver "cor" no JSON
+// Cada traço tem uma variável de cor no CSS (--trait-e, --trait-o...).
+const VARIAVEL_DE_COR = {
+  esquizoide: '--trait-e',
+  oral: '--trait-o',
+  psicopata: '--trait-p',
+  masoquista: '--trait-m',
+  rigido: '--trait-r',
+};
+const FONTE = '"Source Sans 3", "Segoe UI", system-ui, sans-serif';
 let grafico = null; // guardamos o gráfico para poder apagar e desenhar de novo
 
 function formatarPorcentagem(valor) {
@@ -212,6 +221,10 @@ function formatarPorcentagem(valor) {
 
 function lerCorDoCss(nome) {
   return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+}
+
+function corDoTraco(idTraco) {
+  return lerCorDoCss(VARIAVEL_DE_COR[idTraco] ?? '--navy-700');
 }
 
 // Plugin nosso: escreve a porcentagem em cima de cada barra.
@@ -223,8 +236,8 @@ const pluginNumerosNasBarras = {
     const barras = graficoAtual.getDatasetMeta(0).data;
 
     ctx.save();
-    ctx.fillStyle = lerCorDoCss('--cor-texto');
-    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillStyle = lerCorDoCss('--ink');
+    ctx.font = `600 14px ${FONTE}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     barras.forEach((barra, indice) => {
@@ -243,7 +256,10 @@ function desenharGrafico(resultado) {
 
   if (grafico) grafico.destroy(); // apaga o anterior (ao voltar e corrigir)
 
-  const corTexto = lerCorDoCss('--cor-texto');
+  const corTexto = lerCorDoCss('--ink');
+  const corGrade = lerCorDoCss('--sand-300');
+  const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.Chart.defaults.font.family = FONTE;
   // Topo do eixo um pouco acima da maior barra, para caber o número.
   const maiorPorcentagem = resultado[0].porcentagem;
   const topoDoEixo = Math.min(100, Math.ceil((maiorPorcentagem + 5) / 10) * 10);
@@ -255,18 +271,20 @@ function desenharGrafico(resultado) {
       datasets: [{
         label: 'Porcentagem',
         data: resultado.map((item) => item.porcentagem),
-        backgroundColor: resultado.map((item) => item.traco.cor || COR_PADRAO),
+        backgroundColor: resultado.map((item) => corDoTraco(item.traco.id)),
         borderRadius: 6,
       }],
     },
     options: {
       maintainAspectRatio: false,
+      animation: menosMovimento ? false : undefined, // sem animação para quem pede menos movimento
       layout: { padding: { top: 24 } },
       scales: {
         y: {
           beginAtZero: true,
           max: topoDoEixo,
           ticks: { color: corTexto, callback: (valor) => `${valor}%` },
+          grid: { color: corGrade },
         },
         x: {
           ticks: { color: corTexto },
@@ -297,7 +315,7 @@ function mostrarListaDeTotais(resultado) {
 
       const marcador = document.createElement('span');
       marcador.className = 'marcador';
-      marcador.style.backgroundColor = traco.cor || COR_PADRAO;
+      marcador.dataset.traco = traco.id; // a cor vem do CSS
       marcador.setAttribute('aria-hidden', 'true');
 
       item.append(marcador, `${traco.nome}: ${total} pontos · ${formatarPorcentagem(porcentagem)}`);
