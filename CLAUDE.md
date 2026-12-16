@@ -24,7 +24,18 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Os textos do método vêm de config/real.json (se existir) ou config/exemplo.json.
 
 ## Decisões do projeto
-- Dados da análise: nome da cliente, data, objetivo da análise e observações da analista.
+- Anamnese: quem preenche é a própria cliente (no celular ou no computador).
+  Campos: nome, idade, perguntas de anamnese e observações da cliente.
+  As perguntas são da analista (não são do método) e podem ficar no código.
+  Cada pergunta tem Sim/Não; no "Sim" aparecem os campos de detalhe.
+  A pergunta de gestante só aparece para mulheres.
+  A anamnese serve de guia para a analista e NÃO entra no PDF.
+- A anamnese fica em anamnese.html (separada do painel, que é o index.html).
+  A cliente envia pelo botão "Enviar pelo WhatsApp" (link wa.me com o texto pronto).
+  O número fica em js/anamnese.js.
+- Futuro: publicar o projeto (GitHub Pages) para a cliente receber o link.
+- Futuro (talvez): guardar as anamneses num serviço. São dados de saúde (LGPD).
+- Tabela de pontuação: 6 partes (linhas) x 5 traços (colunas). O método não tem faixas.
 - Gráfico de barras (Chart.js) com a porcentagem de cada traço.
 - Uma análise por vez: nada é salvo, ao fechar a página os dados somem.
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.

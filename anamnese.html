@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anamnese – Análise corporal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/anamnese.js"></script>
+</head>
+<body>
+  <main class="conteudo">
+    <h1>Anamnese</h1>
+    <p class="introducao">
+      Para que eu possa realizar sua Análise Corporal com a maior precisão
+      possível, peço que responda às perguntas abaixo.
+    </p>
+    <p class="introducao">
+      Não existem respostas certas ou erradas. Responda da forma mais
+      espontânea possível. 💚
+    </p>
+
+    <form id="form-anamnese" class="formulario">
+
+      <!-- Dados pessoais -->
+      <section class="cartao" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados">Seus dados</h2>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input id="idade" name="idade" type="number" inputmode="numeric" min="1" max="120" required>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Sexo</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="sexo" value="Feminino" required> Feminino</label>
+            <label class="opcao"><input type="radio" name="sexo" value="Masculino"> Masculino</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!--
+        Cada pergunta é um fieldset com:
+        - data-pergunta: o nome dos botões Sim/Não
+        - data-titulo: o título curto que vai na mensagem do WhatsApp
+        Os detalhes (data-detalhes) só aparecem quando a resposta é "Sim".
+      -->
+
+      <!-- Pergunta 1 -->
+      <fieldset class="cartao pergunta" data-pergunta="p1" data-titulo="1. Procedimento estético ou cirurgia">
+        <legend>1. Você já realizou algum procedimento estético ou cirurgia que alterou o formato do seu rosto ou do seu corpo?</legend>
+        <p class="dica">
+          Exemplos: Botox, harmonização facial, preenchimento, próteses,
+          lipoaspiração, bichectomia, cirurgia ortognática, implante capilar,
+          abdominoplastia etc.
+        </p>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p1" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p1" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p1" hidden disabled>
+          <legend>Se sim, informe:</legend>
+          <div class="campo">
+            <label for="p1-qual">Qual procedimento?</label>
+            <input id="p1-qual" name="p1-qual" type="text">
+          </div>
+          <div class="campo">
+            <label for="p1-regiao">Em qual região?</label>
+            <input id="p1-regiao" name="p1-regiao" type="text">
+          </div>
+          <div class="campo">
+            <label for="p1-quando">Quando foi realizado?</label>
+            <input id="p1-quando" name="p1-quando" type="text">
+          </div>
+          <div class="campo">
+            <label for="p1-mudanca">O que mudou em relação ao antes?</label>
+            <textarea id="p1-mudanca" name="p1-mudanca"></textarea>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 2 -->
+      <fieldset class="cartao pergunta" data-pergunta="p2" data-titulo="2. Óculos ou lentes de contato">
+        <legend>2. Você usa óculos ou lentes de contato?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p2" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p2" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p2" hidden disabled>
+          <legend>Se sim:</legend>
+          <div class="campo">
+            <label for="p2-idade">Desde que idade?</label>
+            <input id="p2-idade" name="p2-idade" type="text">
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 3 -->
+      <fieldset class="cartao pergunta" data-pergunta="p3" data-titulo="3. Aparelho ortodôntico ou placa de contenção">
+        <legend>3. Você usa ou já usou aparelho ortodôntico ou placa de contenção?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p3" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p3" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p3" hidden disabled>
+          <legend>Se sim:</legend>
+          <div class="campo">
+            <label for="p3-antes">Como eram seus dentes antes?</label>
+            <p class="dica">Mais separados, tortos, encavalados, mordida cruzada etc.</p>
+            <textarea id="p3-antes" name="p3-antes"></textarea>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 4 -->
+      <fieldset class="cartao pergunta" data-pergunta="p4" data-titulo="4. Facetas, lentes dentárias ou implantes">
+        <legend>4. Você possui facetas, lentes de contato dentárias ou implantes?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p4" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p4" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p4" hidden disabled>
+          <legend>Se sim:</legend>
+          <div class="campo">
+            <label for="p4-antes">Como eram seus dentes antes dessas alterações?</label>
+            <textarea id="p4-antes" name="p4-antes"></textarea>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 5 -->
+      <fieldset class="cartao pergunta" data-pergunta="p5" data-titulo="5. Mudança de peso (mais de 20 kg)">
+        <legend>5. Você já teve alguma mudança significativa de peso (mais de 20 kg), seja para ganhar ou perder peso?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p5" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p5" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p5" hidden disabled>
+          <legend>Se sim:</legend>
+          <div class="campo">
+            <label for="p5-quando">Quando aconteceu?</label>
+            <input id="p5-quando" name="p5-quando" type="text">
+          </div>
+          <div class="campo">
+            <label for="p5-antes">Qual era seu peso?</label>
+            <input id="p5-antes" name="p5-antes" type="text">
+          </div>
+          <div class="campo">
+            <label for="p5-atual">Qual é seu peso atualmente?</label>
+            <input id="p5-atual" name="p5-atual" type="text">
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 6 -->
+      <fieldset class="cartao pergunta" data-pergunta="p6" data-titulo="6. Atividade física">
+        <legend>6. Você pratica atividade física?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p6" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p6" value="Não"> Não</label>
+        </div>
+        <fieldset class="detalhes" data-detalhes="p6" hidden disabled>
+          <legend>Se sim:</legend>
+          <div class="campo">
+            <label for="p6-qual">Qual?</label>
+            <input id="p6-qual" name="p6-qual" type="text">
+          </div>
+          <div class="campo">
+            <label for="p6-frequencia">Com que frequência?</label>
+            <input id="p6-frequencia" name="p6-frequencia" type="text">
+          </div>
+          <div class="campo">
+            <label for="p6-medicacao">Você utiliza alguma medicação ou recurso para ganho de massa muscular?</label>
+            <textarea id="p6-medicacao" name="p6-medicacao"></textarea>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <!-- Pergunta 7: só aparece para quem marcou Feminino -->
+      <fieldset id="pergunta-gestante" class="cartao pergunta" data-pergunta="p7" data-titulo="7. Gestante" hidden disabled>
+        <legend>7. Você está gestante no momento?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="p7" value="Sim" required> Sim</label>
+          <label class="opcao"><input type="radio" name="p7" value="Não"> Não</label>
+        </div>
+      </fieldset>
+
+      <!-- Observações -->
+      <section class="cartao" aria-labelledby="titulo-observacoes">
+        <h2 id="titulo-observacoes">Observações</h2>
+        <div class="campo">
+          <label for="observacoes">Tem mais alguma coisa que você acha importante eu saber? (opcional)</label>
+          <textarea id="observacoes" name="observacoes"></textarea>
+        </div>
+      </section>
+
+      <button type="submit" class="botao">Enviar pelo WhatsApp</button>
+
+      <p id="aviso-envio" class="aviso" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

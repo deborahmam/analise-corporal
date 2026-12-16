@@ -7,6 +7,8 @@
   --cor-primaria: #6b4e71;
   --cor-primaria-escura: #4f3854;
   --cor-borda: #ddd6cc;
+  --cor-borda-campo: #857b72;
+  --cor-primaria-clara: #f1ebf2;
   --cor-erro: #b3261e;
 
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -65,6 +67,151 @@ h1 {
   color: var(--cor-erro);
 }
 
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* ---------- Formulário (anamnese) ---------- */
+.introducao {
+  margin-bottom: calc(var(--espaco) / 2);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--espaco);
+  margin-top: var(--espaco);
+}
+
+fieldset {
+  border: none;
+  min-width: 0;
+}
+
+/* Truque para o legend se comportar como um título normal */
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 600;
+}
+
+legend + * {
+  clear: both;
+}
+
+.cartao {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco);
+}
+
+h2 {
+  color: var(--cor-primaria-escura);
+  font-size: 1.25rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.dica {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Sim / Não grandes, fáceis de tocar no celular */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--cor-primaria);
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+}
+
+.detalhes {
+  margin-top: var(--espaco);
+  padding-top: var(--espaco);
+  border-top: 1px dashed var(--cor-borda);
+}
+
+.detalhes legend {
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+}
+
+.botao {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: var(--raio);
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background-color: var(--cor-primaria-escura);
+}
+
+.aviso a {
+  color: var(--cor-primaria-escura);
+  font-weight: 600;
+}
+
 /* Telas maiores: um pouco mais de respiro */
 @media (min-width: 48rem) {
   .conteudo {
@@ -73,5 +220,10 @@ h1 {
 
   h1 {
     font-size: 2.25rem;
+  }
+
+  .botao {
+    width: auto;
+    justify-self: start;
   }
 }

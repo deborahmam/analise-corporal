@@ -18,12 +18,6 @@
     { "id": "pernas", "nome": "Pernas" }
   ],
 
-  "faixas": [
-    { "ate": 20, "nome": "Exemplo: faixa baixa" },
-    { "ate": 40, "nome": "Exemplo: faixa média" },
-    { "ate": 100, "nome": "Exemplo: faixa alta" }
-  ],
-
   "guia": {
     "cabeca": {
       "esquizoide": "Exemplo: formato da cabeça para o traço Esquizoide",
