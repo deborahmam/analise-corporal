@@ -1,29 +1,67 @@
 import { carregarConfiguracao } from './config.js';
-import { somarParte, calcularResultado } from './calculos.js';
+import { somarParte, situacaoDaParte } from './calculos.js';
 import { iniciarFoto } from './foto.js';
+import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
+import { desenharResultado } from './resultado.js';
+
+const $ = (seletor) => document.querySelector(seletor);
 
 const elementos = {
-  status: document.querySelector('#status-config'),
-  etapa: document.querySelector('#etapa'),
-  tituloParte: document.querySelector('#titulo-parte'),
-  listaTracos: document.querySelector('#lista-tracos'),
-  soma: document.querySelector('#soma-parte'),
-  botaoAnterior: document.querySelector('#botao-anterior'),
-  botaoProxima: document.querySelector('#botao-proxima'),
-  resultado: document.querySelector('#resultado'),
-  tituloResultado: document.querySelector('#titulo-resultado'),
-  listaResultado: document.querySelector('#lista-resultado'),
-  grafico: document.querySelector('#grafico'),
-  avisoGrafico: document.querySelector('#aviso-grafico'),
-  botaoVoltar: document.querySelector('#botao-voltar'),
+  status: $('#status-config'),
+  etapa: $('#etapa'),
+  etapaAtual: $('#etapa-atual'),
+  progressoTexto: $('#progresso-texto'),
+  progressoBarra: $('#progresso-barra'),
+  abasRegioes: $('#abas-regioes'),
+  cartaoRegiao: $('#cartao-regiao'),
+  sobretituloRegiao: $('#sobretitulo-regiao'),
+  tituloRegiao: $('#titulo-regiao'),
+  botaoAnterior: $('#botao-anterior'),
+  abasTracos: $('#abas-tracos'),
+  blocoObservar: $('#bloco-observar'),
+  tituloObservar: $('#titulo-observar'),
+  criterios: $('#criterios'),
+  gradeNotas: $('#grade-notas'),
+  soma: $('#soma-parte'),
+  lateralidade: $('#lateralidade'),
+  lateralidadeDetalhes: $('#lateralidade-detalhes'),
+  lateralidadeTraco: $('#lat-traco'),
+  botaoProxima: $('#botao-proxima'),
+  avisoNavegacao: $('#aviso-navegacao'),
+  revisao: $('#revisao'),
+  tituloRevisao: $('#titulo-revisao'),
+  revisaoLinhas: $('#revisao-linhas'),
+  revisaoSoma: $('#revisao-soma'),
+  botaoConfirmar: $('#botao-confirmar'),
+  botaoVoltarParte: $('#botao-voltar-parte'),
+  resultado: $('#resultado'),
+  tituloResultado: $('#titulo-resultado'),
+  botaoVoltar: $('#botao-voltar'),
 };
 
-let config = null;
-// pontos[idParte][idTraco] = número inteiro, ou null quando o que foi digitado é inválido
-let pontos = {};
-let indiceParte = 0;
+// As três camadas do guia, na ordem em que aparecem na tela.
+const CAMADAS_DO_GUIA = [
+  { chave: 'formato', titulo: 'O que observar' },
+  { chave: 'sensacao', titulo: 'Sensação' },
+  { chave: 'expressao', titulo: 'Expressão' },
+];
 
-// ---------- Estado ----------
+// ---------- Estado (tudo o que muda enquanto a analista usa a tela) ----------
+
+let config = null;
+let pontos = {};        // pontos[idParte][idTraco] = inteiro, ou null se o que foi digitado é inválido
+let lateralidade = {};  // lateralidade[idParte] = { evidente, lado, traco }
+let indiceParte = 0;    // região aberta
+let tracoAberto = null; // traço aberto nas abas
+let destinoPendente = null; // para onde ir depois de confirmar a revisão
+
+function parteAtual() {
+  return config.partes[indiceParte];
+}
+
+function situacao(idParte) {
+  return situacaoDaParte(pontos[idParte], config.pontosPorParte);
+}
 
 function criarPontosZerados() {
   const novosPontos = {};
@@ -46,84 +84,18 @@ function lerPontos(texto) {
   return numero;
 }
 
-function parteTemValorInvalido(idParte) {
-  return Object.values(pontos[idParte]).includes(null);
+// Toda mudança de nota passa por aqui, venha da grade ou da revisão.
+function definirPonto(idTraco, texto) {
+  pontos[parteAtual().id][idTraco] = lerPontos(texto);
+  atualizarNotas();
+  atualizarSoma();
+  atualizarAbasRegioes();
+  if (!elementos.revisao.hidden) atualizarRevisao();
 }
 
-function parteEstaCompleta(idParte) {
-  if (parteTemValorInvalido(idParte)) return false;
-  return somarParte(pontos[idParte]) === config.pontosPorParte;
-}
+// ---------- Montagem (feita uma vez só, ao abrir a página) ----------
 
-function ehUltimaParte() {
-  return indiceParte === config.partes.length - 1;
-}
-
-// ---------- Tela da etapa ----------
-
-// As três camadas do guia, na ordem em que aparecem na tela.
-const CAMADAS_DO_GUIA = [
-  { chave: 'formato', rotulo: 'O que observar' },
-  { chave: 'sensacao', rotulo: 'Sensação' },
-  { chave: 'expressao', rotulo: 'Expressão' },
-];
-
-// Monta o bloco com formato, sensação e expressão desta parte para este traço.
-function criarGuia(parte, traco, idGuia) {
-  let textos = config.guia?.[parte.id]?.[traco.id] ?? {};
-  // Formato antigo (um texto só) vira só o "formato".
-  if (typeof textos === 'string') textos = { formato: textos };
-
-  const guia = document.createElement('div');
-  guia.id = idGuia;
-  guia.className = 'guia';
-
-  for (const camada of CAMADAS_DO_GUIA) {
-    const texto = textos[camada.chave];
-    if (!texto) continue; // camada vazia não aparece
-
-    const linha = document.createElement('p');
-    const rotulo = document.createElement('strong');
-    rotulo.textContent = `${camada.rotulo}: `;
-    linha.append(rotulo, texto);
-    guia.append(linha);
-  }
-
-  if (!guia.hasChildNodes()) {
-    const aviso = document.createElement('p');
-    aviso.className = 'vazio';
-    aviso.textContent = 'Texto ainda não preenchido.';
-    guia.append(aviso);
-  }
-
-  return guia;
-}
-
-function criarCartaoTraco(parte, traco) {
-  const idCampo = `pontos-${parte.id}-${traco.id}`;
-  const idGuia = `guia-${parte.id}-${traco.id}`;
-
-  const cartao = document.createElement('li');
-  cartao.className = 'cartao traco';
-  cartao.dataset.traco = traco.id; // liga o cartão à cor do traço no CSS
-
-  const titulo = document.createElement('h3');
-  titulo.textContent = traco.nome;
-
-  const guia = criarGuia(parte, traco, idGuia);
-
-  const campo = document.createElement('div');
-  campo.className = 'campo campo-pontos';
-
-  const rotulo = document.createElement('label');
-  rotulo.htmlFor = idCampo;
-  rotulo.textContent = `Pontos de ${traco.nome}`;
-
-  // Se ficou um valor inválido ao sair da parte, volta para 0.
-  if (pontos[parte.id][traco.id] === null) {
-    pontos[parte.id][traco.id] = 0;
-  }
-
+function criarCampoDeNota(idCampo, traco) {
   const entrada = document.createElement('input');
   entrada.id = idCampo;
   entrada.type = 'number';
@@ -131,207 +103,334 @@ function criarCartaoTraco(parte, traco) {
   entrada.min = '0';
   entrada.max = String(config.pontosPorParte);
   entrada.step = '1';
-  entrada.value = String(pontos[parte.id][traco.id]);
-  entrada.setAttribute('aria-describedby', idGuia);
-
-  entrada.addEventListener('input', () => {
-    const valor = lerPontos(entrada.value);
-    pontos[parte.id][traco.id] = valor;
-    entrada.setAttribute('aria-invalid', valor === null ? 'true' : 'false');
-    atualizarSoma();
-  });
-
+  entrada.dataset.traco = traco.id;
+  entrada.addEventListener('input', () => definirPonto(traco.id, entrada.value));
   // Ao clicar na caixinha, seleciona o número para digitar por cima.
   entrada.addEventListener('focus', () => entrada.select());
+  return entrada;
+}
 
-  campo.append(rotulo, entrada);
-  cartao.append(titulo, guia, campo);
-  return cartao;
+function montarAbasRegioes() {
+  for (const [indice, parte] of config.partes.entries()) {
+    const aba = document.createElement('button');
+    aba.type = 'button';
+    aba.id = `aba-regiao-${parte.id}`;
+    aba.className = 'aba-regiao';
+    aba.setAttribute('role', 'tab');
+    aba.setAttribute('aria-controls', 'cartao-regiao');
+    aba.dataset.id = parte.id;
+
+    const nome = document.createElement('span');
+    nome.textContent = parte.nome;
+
+    // ✓ das regiões já feitas (o texto escondido é lido pelo leitor de tela)
+    const feita = document.createElement('span');
+    feita.className = 'aba-feita';
+    feita.hidden = true;
+    feita.innerHTML = '<span aria-hidden="true">✓</span><span class="visualmente-oculto"> (feita)</span>';
+
+    aba.append(nome, feita);
+    aba.addEventListener('click', () => tentarIrPara(indice));
+    elementos.abasRegioes.append(aba);
+  }
+
+  ativarSetasNasAbas(elementos.abasRegioes, null, false);
+}
+
+function montarAbasTracos() {
+  for (const traco of config.tracos) {
+    const aba = document.createElement('button');
+    aba.type = 'button';
+    aba.id = `aba-traco-${traco.id}`;
+    aba.className = 'aba-traco';
+    aba.setAttribute('role', 'tab');
+    aba.setAttribute('aria-controls', 'bloco-observar');
+    aba.dataset.id = traco.id;
+    aba.dataset.traco = traco.id; // cor do traço na borda da letra
+
+    const letra = document.createElement('span');
+    letra.className = 'letra-traco';
+    letra.setAttribute('aria-hidden', 'true');
+    letra.textContent = traco.nome[0];
+
+    aba.append(letra, traco.nome);
+    aba.addEventListener('click', () => abrirTraco(traco.id));
+    elementos.abasTracos.append(aba);
+  }
+
+  ativarSetasNasAbas(elementos.abasTracos, abrirTraco, true);
+}
+
+function montarGradeNotas() {
+  for (const traco of config.tracos) {
+    const celula = document.createElement('div');
+    celula.className = 'celula-nota';
+    celula.dataset.traco = traco.id;
+
+    const letra = document.createElement('span');
+    letra.className = 'letra-nota';
+    letra.setAttribute('aria-hidden', 'true');
+    letra.textContent = traco.nome[0];
+
+    const idCampo = `nota-${traco.id}`;
+    const rotulo = document.createElement('label');
+    rotulo.htmlFor = idCampo;
+    rotulo.textContent = traco.nome;
+
+    const entrada = criarCampoDeNota(idCampo, traco);
+    // Ao entrar na nota de um traço, o guia desse traço aparece.
+    entrada.addEventListener('focus', () => abrirTraco(traco.id));
+
+    celula.append(letra, rotulo, entrada);
+    elementos.gradeNotas.append(celula);
+  }
+}
+
+function montarRevisao() {
+  for (const traco of config.tracos) {
+    const linha = document.createElement('tr');
+    const nome = document.createElement('th');
+    nome.scope = 'row';
+    const idCampo = `revisao-${traco.id}`;
+    const rotulo = document.createElement('label');
+    rotulo.htmlFor = idCampo;
+    rotulo.textContent = traco.nome;
+    nome.append(rotulo);
+
+    const celula = document.createElement('td');
+    celula.append(criarCampoDeNota(idCampo, traco));
+
+    linha.append(nome, celula);
+    elementos.revisaoLinhas.append(linha);
+  }
+
+  elementos.botaoConfirmar.addEventListener('click', () => {
+    const destino = destinoPendente;
+    fecharRevisao();
+    tentarIrPara(destino);
+  });
+  elementos.botaoVoltarParte.addEventListener('click', () => {
+    fecharRevisao();
+    $(`#nota-${config.tracos[0].id}`).focus();
+  });
+}
+
+function montarLateralidade() {
+  for (const traco of config.tracos) {
+    const opcao = document.createElement('option');
+    opcao.value = traco.id;
+    opcao.textContent = traco.nome;
+    elementos.lateralidadeTraco.append(opcao);
+  }
+
+  // Qualquer mudança nos campos guarda os dados da região aberta.
+  elementos.lateralidade.addEventListener('change', () => {
+    const marcado = (nome) => elementos.lateralidade.querySelector(`input[name="${nome}"]:checked`)?.value ?? '';
+    lateralidade[parteAtual().id] = {
+      evidente: marcado('lat-evidente'),
+      lado: marcado('lat-lado'),
+      traco: elementos.lateralidadeTraco.value,
+    };
+    atualizarLateralidade();
+  });
+}
+
+// ---------- Atualização da tela a partir do estado ----------
+
+function atualizarAbasRegioes() {
+  marcarAbaAberta(elementos.abasRegioes, parteAtual().id);
+  for (const parte of config.partes) {
+    const feita = $(`#aba-regiao-${parte.id} .aba-feita`);
+    feita.hidden = situacao(parte.id) !== 'completa';
+  }
+}
+
+function criarCriterio(titulo, texto) {
+  const caixa = document.createElement('div');
+  caixa.className = 'criterio';
+
+  const nome = document.createElement('p');
+  nome.className = 'criterio-titulo';
+  nome.textContent = titulo;
+
+  const conteudo = document.createElement('p');
+  if (texto) {
+    conteudo.textContent = texto;
+  } else {
+    conteudo.className = 'vazio';
+    conteudo.textContent = 'Sem indicação para esta parte.';
+  }
+
+  caixa.append(nome, conteudo);
+  return caixa;
+}
+
+function abrirTraco(idTraco) {
+  tracoAberto = idTraco;
+  const parte = parteAtual();
+  const traco = config.tracos.find((item) => item.id === idTraco);
+
+  marcarAbaAberta(elementos.abasTracos, idTraco);
+  elementos.blocoObservar.setAttribute('aria-labelledby', `aba-traco-${idTraco}`);
+  elementos.tituloObservar.textContent = `${parte.nome} · ${traco.nome}`;
+
+  let textos = config.guia?.[parte.id]?.[idTraco] ?? {};
+  if (typeof textos === 'string') textos = { formato: textos }; // formato antigo
+  elementos.criterios.replaceChildren(
+    ...CAMADAS_DO_GUIA.map((camada) => criarCriterio(camada.titulo, textos[camada.chave]))
+  );
+
+  // Destaca a célula de nota do traço aberto.
+  for (const celula of elementos.gradeNotas.children) {
+    celula.classList.toggle('aberta', celula.dataset.traco === idTraco);
+  }
+}
+
+// Coloca nos campos os valores guardados. Não mexe no campo em que a pessoa
+// está digitando, para não atrapalhar.
+function atualizarNotas() {
+  const pontosDaParte = pontos[parteAtual().id];
+  for (const entrada of document.querySelectorAll('#grade-notas input, #revisao-linhas input')) {
+    const valor = pontosDaParte[entrada.dataset.traco];
+    entrada.setAttribute('aria-invalid', String(valor === null));
+    if (entrada !== document.activeElement && valor !== null) {
+      entrada.value = String(valor);
+    }
+  }
+}
+
+function descreverSoma(pontosDaParte) {
+  const maximo = config.pontosPorParte;
+  if (Object.values(pontosDaParte).includes(null)) {
+    return { texto: 'Soma da região', selo: `Use números inteiros de 0 a ${maximo}`, situacao: 'erro' };
+  }
+  const soma = somarParte(pontosDaParte);
+  const texto = `Soma da região ${soma} de ${maximo}`;
+  if (soma === maximo) return { texto, selo: 'Certo', situacao: 'ok' };
+  if (soma < maximo) {
+    const faltam = maximo - soma;
+    return { texto, selo: faltam === 1 ? 'Falta 1 ponto' : `Faltam ${faltam} pontos`, situacao: 'pendente' };
+  }
+  const sobram = soma - maximo;
+  return { texto, selo: sobram === 1 ? 'Sobra 1 ponto' : `Sobram ${sobram} pontos`, situacao: 'erro' };
+}
+
+function preencherSoma(elemento) {
+  const { texto, selo, situacao: tipo } = descreverSoma(pontos[parteAtual().id]);
+  const rotulo = document.createElement('span');
+  rotulo.textContent = texto;
+  const marca = document.createElement('span');
+  marca.className = `selo ${tipo}`;
+  marca.textContent = selo;
+  elemento.replaceChildren(rotulo, marca);
 }
 
 function atualizarSoma() {
-  const parte = config.partes[indiceParte];
-  const maximo = config.pontosPorParte;
-  let mensagem;
-  let situacao;
-
-  if (parteTemValorInvalido(parte.id)) {
-    mensagem = `Use só números inteiros de 0 a ${maximo}.`;
-    situacao = 'erro';
-  } else {
-    const soma = somarParte(pontos[parte.id]);
-    if (soma === maximo) {
-      mensagem = `${parte.nome}: ${soma} de ${maximo} ✓`;
-      situacao = 'ok';
-    } else if (soma < maximo) {
-      mensagem = `${parte.nome}: ${soma} de ${maximo} · faltam ${maximo - soma}`;
-      situacao = 'pendente';
-    } else {
-      mensagem = `${parte.nome}: ${soma} de ${maximo} · passou ${soma - maximo}`;
-      situacao = 'erro';
-    }
-  }
-
-  elementos.soma.textContent = mensagem;
-  elementos.soma.className = `soma ${situacao}`;
-  elementos.botaoProxima.disabled = !parteEstaCompleta(parte.id);
+  preencherSoma(elementos.soma);
 }
 
-function mostrarParte() {
-  const parte = config.partes[indiceParte];
+function atualizarLateralidade() {
+  const parte = parteAtual();
+  elementos.lateralidade.hidden = !parte.lateralidade;
+  if (!parte.lateralidade) return;
 
-  elementos.tituloParte.textContent =
-    `Parte ${indiceParte + 1} de ${config.partes.length} · ${parte.nome}`;
+  const dados = lateralidade[parte.id] ?? { evidente: '', lado: '', traco: '' };
+  for (const opcao of elementos.lateralidade.querySelectorAll('input[name="lat-evidente"]')) {
+    opcao.checked = opcao.value === dados.evidente;
+  }
+  for (const opcao of elementos.lateralidade.querySelectorAll('input[name="lat-lado"]')) {
+    opcao.checked = opcao.value === dados.lado;
+  }
+  elementos.lateralidadeTraco.value = dados.traco;
+  elementos.lateralidadeDetalhes.hidden = dados.evidente !== 'Sim';
+}
 
-  elementos.listaTracos.replaceChildren(
-    ...config.tracos.map((traco) => criarCartaoTraco(parte, traco))
-  );
+function atualizarTela() {
+  const parte = parteAtual();
+  const total = config.partes.length;
+  const ultima = indiceParte === total - 1;
+
+  elementos.etapaAtual.textContent = `Etapa atual: ${parte.nome}`;
+  elementos.progressoTexto.textContent = `Região ${indiceParte + 1} de ${total}`;
+  elementos.progressoBarra.style.width = `${((indiceParte + 1) / total) * 100}%`;
+  elementos.sobretituloRegiao.textContent = `Região ${indiceParte + 1} · ${parte.nome}`;
+  elementos.cartaoRegiao.setAttribute('aria-labelledby', `aba-regiao-${parte.id}`);
 
   elementos.botaoAnterior.disabled = indiceParte === 0;
-  elementos.botaoProxima.textContent = ehUltimaParte() ? 'Ver resultado' : 'Próxima parte →';
+  elementos.botaoProxima.textContent = ultima
+    ? 'Ver resultado'
+    : `Próxima: ${config.partes[indiceParte + 1].nome} →`;
+
+  atualizarAbasRegioes();
+  abrirTraco(tracoAberto ?? config.tracos[0].id);
+  atualizarNotas();
   atualizarSoma();
+  atualizarLateralidade();
 }
 
-function irParaParte(novoIndice) {
-  indiceParte = novoIndice;
-  elementos.resultado.hidden = true;
-  elementos.etapa.hidden = false;
-  mostrarParte();
-  // Leva o foco (e a tela) para o título da nova parte.
-  elementos.tituloParte.focus();
+// ---------- Revisão da soma ----------
+
+function atualizarRevisao() {
+  preencherSoma(elementos.revisaoSoma);
+  elementos.botaoConfirmar.disabled = situacao(parteAtual().id) !== 'completa';
 }
 
-// ---------- Resultado ----------
-
-// Cada traço tem uma variável de cor no CSS (--trait-e, --trait-o...).
-const VARIAVEL_DE_COR = {
-  esquizoide: '--trait-e',
-  oral: '--trait-o',
-  psicopata: '--trait-p',
-  masoquista: '--trait-m',
-  rigido: '--trait-r',
-};
-const FONTE = '"Source Sans 3", "Segoe UI", system-ui, sans-serif';
-let grafico = null; // guardamos o gráfico para poder apagar e desenhar de novo
-
-function formatarPorcentagem(valor) {
-  return `${valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+function abrirRevisao(destino) {
+  destinoPendente = destino;
+  const parte = parteAtual();
+  const { texto } = descreverSoma(pontos[parte.id]);
+  elementos.tituloRevisao.textContent = `${parte.nome}: ${texto.replace('Soma da região ', 'soma ')}`;
+  elementos.revisao.hidden = false;
+  atualizarNotas();
+  atualizarRevisao();
+  elementos.tituloRevisao.focus(); // leva a tela até o painel
 }
 
-function lerCorDoCss(nome) {
-  return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
+function fecharRevisao() {
+  elementos.revisao.hidden = true;
+  destinoPendente = null;
 }
 
-function corDoTraco(idTraco) {
-  return lerCorDoCss(VARIAVEL_DE_COR[idTraco] ?? '--navy-700');
-}
+// ---------- Navegação ----------
 
-// Plugin nosso: escreve a porcentagem em cima de cada barra.
-const pluginNumerosNasBarras = {
-  id: 'numerosNasBarras',
-  afterDatasetsDraw(graficoAtual) {
-    const { ctx } = graficoAtual;
-    const valores = graficoAtual.data.datasets[0].data;
-    const barras = graficoAtual.getDatasetMeta(0).data;
+// destino: o número da região, ou 'resultado'.
+function tentarIrPara(destino) {
+  // Região começada e sem soma 10: não sai, abre a revisão.
+  if (situacao(parteAtual().id) === 'incompleta') {
+    abrirRevisao(destino);
+    return;
+  }
+  fecharRevisao();
 
-    ctx.save();
-    ctx.fillStyle = lerCorDoCss('--ink');
-    ctx.font = `600 14px ${FONTE}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    barras.forEach((barra, indice) => {
-      ctx.fillText(formatarPorcentagem(valores[indice]), barra.x, barra.y - 4);
-    });
-    ctx.restore();
-  },
-};
-
-function desenharGrafico(resultado) {
-  // O Chart.js vem da internet; sem conexão ele não carrega.
-  if (!window.Chart) {
-    elementos.avisoGrafico.hidden = false;
+  if (destino === 'resultado') {
+    const faltando = config.partes.filter((parte) => situacao(parte.id) !== 'completa');
+    if (faltando.length > 0) {
+      elementos.avisoNavegacao.textContent =
+        `Para ver o resultado, falta pontuar: ${faltando.map((parte) => parte.nome).join(', ')}.`;
+      return;
+    }
+    mostrarResultado();
     return;
   }
 
-  if (grafico) grafico.destroy(); // apaga o anterior (ao voltar e corrigir)
-
-  const corTexto = lerCorDoCss('--ink');
-  const corGrade = lerCorDoCss('--sand-300');
-  const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.Chart.defaults.font.family = FONTE;
-  // Topo do eixo um pouco acima da maior barra, para caber o número.
-  const maiorPorcentagem = resultado[0].porcentagem;
-  const topoDoEixo = Math.min(100, Math.ceil((maiorPorcentagem + 5) / 10) * 10);
-
-  grafico = new window.Chart(elementos.grafico, {
-    type: 'bar', // barras verticais
-    data: {
-      labels: resultado.map((item) => item.traco.nome),
-      datasets: [{
-        label: 'Porcentagem',
-        data: resultado.map((item) => item.porcentagem),
-        backgroundColor: resultado.map((item) => corDoTraco(item.traco.id)),
-        borderRadius: 6,
-      }],
-    },
-    options: {
-      maintainAspectRatio: false,
-      animation: menosMovimento ? false : undefined, // sem animação para quem pede menos movimento
-      layout: { padding: { top: 24 } },
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: topoDoEixo,
-          ticks: { color: corTexto, callback: (valor) => `${valor}%` },
-          grid: { color: corGrade },
-        },
-        x: {
-          ticks: { color: corTexto },
-          grid: { display: false },
-        },
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: { label: (contexto) => formatarPorcentagem(contexto.parsed.y) },
-        },
-      },
-    },
-    plugins: [pluginNumerosNasBarras],
-  });
-
-  // Descrição do gráfico para leitores de tela.
-  const resumo = resultado
-    .map((item) => `${item.traco.nome} ${formatarPorcentagem(item.porcentagem)}`)
-    .join(', ');
-  elementos.grafico.setAttribute('aria-label', `Gráfico de barras: ${resumo}`);
+  irParaParte(destino);
 }
 
-function mostrarListaDeTotais(resultado) {
-  elementos.listaResultado.replaceChildren(
-    ...resultado.map(({ traco, total, porcentagem }) => {
-      const item = document.createElement('li');
+function irParaParte(novoIndice) {
+  const mudouDeRegiao = novoIndice !== indiceParte;
+  indiceParte = novoIndice;
+  if (mudouDeRegiao) tracoAberto = config.tracos[0].id; // nova região começa no 1º traço
 
-      const marcador = document.createElement('span');
-      marcador.className = 'marcador';
-      marcador.dataset.traco = traco.id; // a cor vem do CSS
-      marcador.setAttribute('aria-hidden', 'true');
-
-      item.append(marcador, `${traco.nome}: ${total} pontos · ${formatarPorcentagem(porcentagem)}`);
-      return item;
-    })
-  );
+  elementos.avisoNavegacao.textContent = '';
+  elementos.resultado.hidden = true;
+  elementos.etapa.hidden = false;
+  atualizarTela();
 }
 
 function mostrarResultado() {
-  const maximo = config.pontosPorParte * config.partes.length; // 60
-  const resultado = calcularResultado(config.tracos, pontos, maximo);
-
   elementos.etapa.hidden = true;
   elementos.resultado.hidden = false; // precisa estar visível antes de desenhar
-
-  desenharGrafico(resultado);
-  mostrarListaDeTotais(resultado);
+  desenharResultado(config, pontos);
   elementos.tituloResultado.focus();
 }
 
@@ -354,18 +453,28 @@ async function iniciar() {
 
   pontos = criarPontosZerados();
 
-  elementos.botaoAnterior.addEventListener('click', () => irParaParte(indiceParte - 1));
-  elementos.botaoProxima.addEventListener('click', () => {
-    if (ehUltimaParte()) {
-      mostrarResultado();
-    } else {
-      irParaParte(indiceParte + 1);
-    }
+  montarAbasRegioes();
+  montarAbasTracos();
+  montarGradeNotas();
+  montarRevisao();
+  montarLateralidade();
+
+  elementos.botaoAnterior.addEventListener('click', () => {
+    tentarIrPara(indiceParte - 1);
+    if (elementos.revisao.hidden) elementos.tituloRegiao.focus();
   });
-  elementos.botaoVoltar.addEventListener('click', () => irParaParte(indiceParte));
+  elementos.botaoProxima.addEventListener('click', () => {
+    const ultima = indiceParte === config.partes.length - 1;
+    tentarIrPara(ultima ? 'resultado' : indiceParte + 1);
+    if (elementos.revisao.hidden && !elementos.etapa.hidden) elementos.tituloRegiao.focus();
+  });
+  elementos.botaoVoltar.addEventListener('click', () => {
+    irParaParte(indiceParte);
+    elementos.tituloRegiao.focus();
+  });
 
   elementos.etapa.hidden = false;
-  mostrarParte();
+  atualizarTela();
 }
 
 iniciar();

@@ -34,15 +34,18 @@
     },
     {
       "id": "olhos",
-      "nome": "Olhos"
+      "nome": "Olhos",
+      "lateralidade": true
     },
     {
       "id": "boca",
-      "nome": "Boca"
+      "nome": "Boca",
+      "lateralidade": true
     },
     {
       "id": "tronco",
-      "nome": "Tronco"
+      "nome": "Tronco",
+      "lateralidade": true
     },
     {
       "id": "quadril",

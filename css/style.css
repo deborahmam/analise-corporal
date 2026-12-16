@@ -130,7 +130,6 @@ h3 {
 
 /* Título de cartão: o menor tamanho da serifa */
 .cartao h2,
-.traco h3,
 #resultado h3 {
   font-size: 20px;
   line-height: 26px;
@@ -201,6 +200,7 @@ label {
 
 input[type="text"],
 input[type="number"],
+select,
 textarea {
   width: 100%;
   min-height: var(--control-height);
@@ -571,89 +571,371 @@ textarea.campo-curto {
   margin-top: var(--space-4);
 }
 
-/* ---------- Painel de pontuação ---------- */
+/* ---------- Análise por região ---------- */
 .etapa {
   margin-top: var(--space-6);
 }
 
-.lista-tracos {
-  list-style: none;
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-4);
+/* Esconde da tela, mas o leitor de tela continua lendo */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* Filete de 4px na cor do traço, no alto do cartão */
-.traco {
-  box-shadow: inset 0 4px 0 var(--cor-traco), var(--shadow-card);
-}
-
-/* Bloco "O que observar" */
-.guia {
-  margin-top: var(--space-3);
-  padding: var(--space-4);
-  background-color: var(--gold-100);
-  border: 1px solid var(--gold-200);
-  border-radius: var(--radius-md);
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--text-muted);
-}
-
-.guia strong {
+/* Título pequeno dentro de cartão: sem serifa (a serifa só de 20px para cima) */
+.subtitulo {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
   color: var(--ink);
 }
 
-.guia p + p {
-  margin-top: var(--space-2);
+/* Cabeçalho da seção: título à esquerda, progresso à direita */
+.secao-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
 }
 
-.guia .vazio {
+.progresso {
+  min-width: 160px;
+}
+
+.barra-progresso {
+  height: 6px;
+  margin-top: var(--space-1);
+  border-radius: 3px;
+  background-color: var(--sand-300);
+  overflow: hidden;
+}
+
+.barra-progresso span {
+  display: block;
+  height: 100%;
+  background-color: var(--navy-700);
+}
+
+/* Abas das regiões: controle segmentado que rola para o lado no celular */
+.abas-regioes {
+  display: flex;
+  gap: var(--space-1);
+  width: max-content;
+  max-width: 100%;
+  margin-top: var(--space-4);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background-color: var(--sand-200);
+  overflow-x: auto;
+}
+
+.aba-regiao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.aba-regiao[aria-selected="true"] {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.aba-feita {
+  color: var(--success-700);
+}
+
+/* Cartão da região */
+.cartao-regiao {
+  margin-top: var(--space-4);
+}
+
+.cartao-regiao .cartao-cabecalho h3 {
+  margin-top: var(--space-1);
+}
+
+.botao-anterior {
+  flex-shrink: 0;
+  width: auto;
+}
+
+/* Abas dos traços */
+.abas-tracos {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  border-bottom: 1px solid var(--sand-300);
+  overflow-x: auto;
+}
+
+.aba-traco {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: none;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.aba-traco[aria-selected="true"] {
+  background-color: var(--navy-50);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--navy-700); /* filete embaixo */
+}
+
+/* Letra do traço: sempre em --ink; a cor do traço só na borda */
+.letra-traco {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--cor-traco);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Bloco "O que observar" */
+.bloco-observar {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius-md);
+  background-color: var(--gold-100);
+}
+
+.bloco-observar-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Selos: estado em poucas palavras */
+.selo {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.selo-destaque {
+  border: 1px solid var(--gold-200);
+  background-color: var(--surface);
+  color: var(--gold-700);
+}
+
+.selo.pendente {
+  background-color: var(--sand-200);
+  color: var(--ink);
+}
+
+.selo.ok {
+  background-color: var(--success-100);
+  color: var(--success-700);
+}
+
+.selo.erro {
+  background-color: var(--danger-100);
+  color: var(--danger-700);
+}
+
+/* Três caixas: uma embaixo da outra no celular, lado a lado depois */
+.criterios {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.criterio {
+  padding: var(--space-3);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.criterio-titulo {
+  margin-bottom: var(--space-1);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.criterio .vazio {
   font-style: italic;
 }
 
+/* Grade de notas: uma linha por traço no celular */
+.pontuacao {
+  margin-top: var(--space-5);
+}
+
+.grade-notas {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.celula-nota {
+  display: grid;
+  grid-template-columns: 24px 1fr 88px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--sand-300);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  box-shadow: inset 4px 0 0 var(--cor-traco); /* filete à esquerda */
+}
+
+.celula-nota.aberta {
+  border-color: var(--navy-700);
+  background-color: var(--navy-50);
+}
+
+.letra-nota {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.celula-nota label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
 /* Campo de nota: estreito, número centralizado */
-.campo-pontos input {
+.celula-nota input,
+.tabela-revisao input {
   width: 88px;
   text-align: center;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* Contador da soma, em forma de selo */
+/* Contador da soma */
 .soma {
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   margin-top: var(--space-4);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  line-height: 20px;
   font-weight: 600;
 }
 
-.soma.pendente {
-  background-color: var(--sand-200);
-  color: var(--ink);
+/* Lateralidade */
+.lateralidade {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--sand-300);
 }
 
-.soma.ok {
-  background-color: var(--success-100);
-  color: var(--success-700);
+.lateralidade .campo legend {
+  font-size: 14px;
+  line-height: 20px;
 }
 
-.soma.erro {
-  background-color: var(--danger-100);
+/* Rodapé do cartão */
+.rodape-regiao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--sand-300);
+}
+
+.aviso-navegacao {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
   color: var(--danger-700);
 }
 
-.navegacao {
+/* Painel de revisão da soma */
+.revisao {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  border: 2px solid var(--danger-700);
+  border-radius: var(--radius-lg);
+  background-color: var(--danger-100);
+}
+
+.revisao .sobretitulo {
+  color: var(--danger-700);
+}
+
+.revisao h3 {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.tabela-revisao {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+}
+
+.tabela-revisao th,
+.tabela-revisao td {
+  padding: var(--space-2) 0;
+  text-align: left;
+}
+
+.tabela-revisao thead th {
+  font-size: 13px;
+  line-height: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.tabela-revisao tbody tr {
+  border-top: 1px solid var(--sand-300);
+}
+
+.revisao-acoes {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
 
-.navegacao .botao {
-  flex: 1;
+.revisao-acoes .botao {
+  width: auto;
+}
+
+.revisao .dica {
+  margin-top: var(--space-2);
 }
 
 /* ---------- Resultado ---------- */
@@ -726,13 +1008,42 @@ textarea.campo-curto {
     grid-template-columns: 1fr 1fr;
   }
 
-  .navegacao .botao {
-    flex: 0 0 auto;
-    width: auto;
-  }
-
   .grafico-container {
     height: 360px;
+  }
+
+  /* Três caixas lado a lado */
+  .criterios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Cinco notas lado a lado, com o filete de cor no alto */
+  .grade-notas {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .celula-nota {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    text-align: center;
+    box-shadow: inset 0 4px 0 var(--cor-traco);
+  }
+
+  .celula-nota input {
+    width: 100%;
+    max-width: 88px;
+  }
+
+  .rodape-regiao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .rodape-regiao .botao {
+    width: auto;
   }
 }
 

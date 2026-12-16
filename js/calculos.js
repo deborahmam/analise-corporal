@@ -5,6 +5,17 @@ export function somarParte(pontosDaParte) {
   return Object.values(pontosDaParte).reduce((soma, valor) => soma + valor, 0);
 }
 
+// Situação de uma parte do corpo:
+// - 'vazia': nada pontuado ainda (tudo 0)
+// - 'completa': soma exatamente 10
+// - 'incompleta': começou, mas a soma não dá 10 (ou tem valor inválido)
+export function situacaoDaParte(pontosDaParte, maximo) {
+  if (Object.values(pontosDaParte).includes(null)) return 'incompleta';
+  const soma = somarParte(pontosDaParte);
+  if (soma === maximo) return 'completa';
+  return soma === 0 ? 'vazia' : 'incompleta';
+}
+
 // Total de um traço: soma dos pontos dele em todas as partes do corpo.
 export function totalDoTraco(pontos, idTraco) {
   return Object.values(pontos).reduce((soma, parte) => soma + parte[idTraco], 0);

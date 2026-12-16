@@ -42,10 +42,17 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Botões "Rascunho salvo / Voltar / Salvar análise" existem no topo, mas ficam
   escondidos (hidden) até criarmos a função de salvar.
 - Menu (barra lateral) só quando houver outras telas.
-- Pontuação por etapas: uma parte do corpo por tela. Em cada parte, cada traço
-  mostra o guia e uma caixinha de 0 a 10. O guia tem três camadas:
-  guia[parte][traco] = { formato, sensacao, expressao } ("formato" = o que observar).
-  "Próxima" só funciona quando a parte soma 10; "Anterior" sempre funciona.
+- Pontuação em abas (mesma tela no computador e no celular):
+  abas das regiões > cartão da região > abas dos traços > bloco com 3 caixas
+  (O que observar, Sensação, Expressão) > grade com as 5 notas > soma > botão.
+  O guia tem três camadas: guia[parte][traco] = { formato, sensacao, expressao }.
+- Navegação entre regiões (abas, Anterior e Próxima, sempre ativos):
+  região vazia (tudo 0) ou completa (soma 10) deixa sair para qualquer região;
+  região começada e sem soma 10 abre o painel de revisão e não deixa sair.
+  "Ver resultado" só abre com todas as regiões completas.
+- Lateralidade em Olhos, Boca e Tronco ("lateralidade": true no JSON):
+  é evidente? (Sim/Não) > qual lado? (Direito/Esquerdo) > qual traço?
+- Não existe campo "Observações da analista" por região.
 - Os 5 traços NÃO têm faixas. Faixas (Super baixa, Baixa, Moderada, Alta,
   Super alta) existem só nos indicadores extras (ex.: ambição, dependência
   emocional), que ainda vão ser criados.
@@ -74,12 +81,9 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   de 1200px, anamnese e foto lado a lado a partir de 1100px, uma coluna até 679px.
 
 ## Próximas etapas (combinadas com a analista)
-- B: barra lateral com menu (barra do topo no celular), cabeçalho, abertura e
-  cartão "Informações da pessoa" (anamnese digitada, no layout do guia).
-- C: abas dos traços, bloco "O que observar" com 3 caixas, grade de notas,
-  contador com selos. Botão de avançar SEMPRE ATIVO: se a soma não der 10,
-  abre o painel de revisão da soma.
+- Feitas: A (visual), B (topo, anamnese, foto), C (abas, notas, revisão, lateralidade).
 - D: Mapa de Caracteres.
+- Menu (barra lateral) quando houver outras telas.
 - E: outros resultados (lateralidade, ordens de resposta, polaridades,
   necessidades básicas, ambição, dependência emocional) com faixas.
   As fórmulas vêm da analista.

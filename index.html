@@ -121,18 +121,111 @@
       <button type="button" id="botao-fechar-foto" class="botao botao-secundario">Fechar</button>
     </dialog>
 
-    <!-- Etapa: uma parte do corpo por vez. O conteúdo é montado pelo app.js -->
-    <section id="etapa" class="etapa" aria-labelledby="titulo-parte" hidden>
-      <h2 id="titulo-parte" tabindex="-1"></h2>
-
-      <ol id="lista-tracos" class="lista-tracos"></ol>
-
-      <p id="soma-parte" class="soma" role="status"></p>
-
-      <div class="navegacao">
-        <button type="button" id="botao-anterior" class="botao botao-secundario">← Anterior</button>
-        <button type="button" id="botao-proxima" class="botao">Próxima parte →</button>
+    <!-- Análise por região. As abas, os textos e as notas são preenchidos pelo app.js -->
+    <section id="etapa" class="etapa" aria-labelledby="titulo-analise" hidden>
+      <div class="secao-cabecalho">
+        <div>
+          <p id="etapa-atual" class="sobretitulo"></p>
+          <h2 id="titulo-analise">Análise por região</h2>
+        </div>
+        <div class="progresso">
+          <p id="progresso-texto" class="dica"></p>
+          <div class="barra-progresso" aria-hidden="true"><span id="progresso-barra"></span></div>
+        </div>
       </div>
+
+      <!-- Abas das regiões -->
+      <div id="abas-regioes" class="abas-regioes" role="tablist" aria-label="Regiões do corpo"></div>
+
+      <!-- Cartão da região aberta -->
+      <article id="cartao-regiao" class="cartao cartao-regiao" role="tabpanel">
+        <div class="cartao-cabecalho">
+          <div>
+            <p id="sobretitulo-regiao" class="sobretitulo"></p>
+            <h3 id="titulo-regiao" tabindex="-1">Traços para observar e pontuar</h3>
+          </div>
+          <button type="button" id="botao-anterior" class="botao botao-secundario botao-anterior">← Anterior</button>
+        </div>
+
+        <!-- Abas dos traços -->
+        <div id="abas-tracos" class="abas-tracos" role="tablist" aria-label="Traços"></div>
+
+        <!-- Guia do traço aberto: O que observar, Sensação e Expressão -->
+        <section id="bloco-observar" class="bloco-observar" role="tabpanel">
+          <div class="bloco-observar-cabecalho">
+            <h4 id="titulo-observar" class="subtitulo"></h4>
+            <span class="selo selo-destaque">Referência: guia de observação</span>
+          </div>
+          <div id="criterios" class="criterios"></div>
+        </section>
+
+        <!-- Grade de notas -->
+        <section class="pontuacao" aria-labelledby="titulo-pontuacao">
+          <h4 id="titulo-pontuacao" class="subtitulo">Pontuação desta região</h4>
+          <div id="grade-notas" class="grade-notas"></div>
+          <p id="soma-parte" class="soma" role="status"></p>
+        </section>
+
+        <!-- Lateralidade: só em algumas regiões (campo "lateralidade" no JSON) -->
+        <fieldset id="lateralidade" class="lateralidade" hidden>
+          <legend class="subtitulo">Lateralidade</legend>
+
+          <fieldset class="campo">
+            <legend>É evidente?</legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="lat-evidente" value="Sim"> Sim</label>
+              <label class="opcao"><input type="radio" name="lat-evidente" value="Não"> Não</label>
+            </div>
+          </fieldset>
+
+          <div id="lateralidade-detalhes" hidden>
+            <fieldset class="campo">
+              <legend>Qual lado?</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="lat-lado" value="Direito"> Direito</label>
+                <label class="opcao"><input type="radio" name="lat-lado" value="Esquerdo"> Esquerdo</label>
+              </div>
+            </fieldset>
+
+            <div class="campo">
+              <label for="lat-traco">Qual traço?</label>
+              <select id="lat-traco">
+                <option value="">Escolha o traço</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Rodapé do cartão -->
+        <div class="rodape-regiao">
+          <p class="dica">A soma da região precisa dar 10 para avançar.</p>
+          <button type="button" id="botao-proxima" class="botao">Próxima →</button>
+        </div>
+        <p id="aviso-navegacao" class="aviso-navegacao" role="status"></p>
+
+        <!-- Revisão da soma: abre ao tentar sair de uma região começada e sem soma 10 -->
+        <section id="revisao" class="revisao" aria-labelledby="titulo-revisao" hidden>
+          <p class="sobretitulo">Revisar a pontuação</p>
+          <h3 id="titulo-revisao" tabindex="-1"></h3>
+          <p>Ajuste as notas até a soma dar 10.</p>
+
+          <table class="tabela-revisao">
+            <caption class="visualmente-oculto">Notas desta região</caption>
+            <thead>
+              <tr><th scope="col">Traço</th><th scope="col">Nota</th></tr>
+            </thead>
+            <tbody id="revisao-linhas"></tbody>
+          </table>
+
+          <p id="revisao-soma" class="soma"></p>
+
+          <div class="revisao-acoes">
+            <button type="button" id="botao-confirmar" class="botao">Confirmar</button>
+            <button type="button" id="botao-voltar-parte" class="botao botao-secundario">Voltar para a parte</button>
+          </div>
+          <p class="dica">Confirmar fica disponível quando a soma der 10.</p>
+        </section>
+      </article>
     </section>
 
     <!-- Resultado: gráfico de barras e totais, da maior para a menor porcentagem -->
