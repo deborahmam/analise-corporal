@@ -454,6 +454,24 @@ textarea {
   margin: var(--space-3) 0;
 }
 
+/* Cópia de segurança */
+.copia {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--sand-300);
+}
+
+.copia-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.copia-pendente {
+  color: var(--gold-700);
+  font-weight: 600;
+}
+
 /* ---------- Abertura ---------- */
 .sobretitulo {
   font-size: 13px;

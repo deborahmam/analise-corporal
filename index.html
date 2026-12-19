@@ -53,6 +53,21 @@
       <p class="dica nota-analises">
         As análises ficam só neste navegador, neste computador. Limpar os dados do navegador apaga todas.
       </p>
+
+      <section class="copia" aria-labelledby="titulo-copia">
+        <h3 id="titulo-copia" class="subtitulo">Cópia de segurança</h3>
+        <p id="copia-ultima" class="dica"></p>
+        <div class="copia-botoes">
+          <button type="button" id="botao-baixar-copia" class="botao botao-secundario">Baixar cópia</button>
+          <!-- O campo de arquivo fica escondido; o botão abre a escolha -->
+          <input type="file" id="arquivo-copia" accept=".json,application/json" hidden>
+          <button type="button" id="botao-restaurar-copia" class="botao botao-secundario">Restaurar cópia</button>
+        </div>
+        <p id="copia-mensagem" class="status" role="status"></p>
+        <p class="dica">
+          O arquivo tem dados de saúde e não tem senha: guarde num lugar seguro. Só entram as análises salvas, sem o rascunho.
+        </p>
+      </section>
     </details>
 
     <!-- Contexto: anamnese e foto -->

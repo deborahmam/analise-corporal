@@ -6,3 +6,4 @@ config/real.json
 
 # Materiais do método (PDFs): não vão para o Git
 docs/
+analises-*.json

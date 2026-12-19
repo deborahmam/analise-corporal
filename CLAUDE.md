@@ -72,6 +72,9 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   Rascunho automático a cada mudança + "Salvar análise" na lista "Análises salvas".
   Guarda nome, versão, anamnese, notas e lateralidade. A foto NÃO é salva e some
   ao trocar de análise. Só se salva com o nome preenchido.
+- Cópia de segurança (js/copia.js): arquivo analises-AAAA-MM-DD.json, sem senha.
+  Restaurar junta com a lista, sem apagar; na repetida, fica a salva por último.
+  Esses arquivos têm dados de clientes: nunca vão para o Git (.gitignore).
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.
 - PDF de dois jeitos: botão de imprimir (CSS de impressão, "Salvar como PDF")
@@ -108,7 +111,7 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   lateralidade), D (Mapa de Caracteres).
 - Menu (barra lateral) quando houver outras telas.
 - E: lateralidade e indicadores no resultado, indicadores no PDF.
-- Feito: salvar análises no navegador. Falta a cópia de segurança em arquivo.
+- Feito: salvar análises no navegador e cópia de segurança em arquivo.
 
 ## Nunca
 - Nunca copie textos reais do método para o código ou para o exemplo.json.

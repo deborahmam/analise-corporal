@@ -1,5 +1,6 @@
 // Rascunho automático, botão "Salvar análise" e lista de análises salvas.
 import * as armazenamento from './armazenamento.js';
+import { atualizarLembrete, iniciarCopia } from './copia.js';
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -169,7 +170,23 @@ function atualizarLista() {
     elementos.lista.replaceChildren(...analises.map(criarLinha));
     elementos.quantidade.textContent = `(${analises.length})`;
     elementos.vazia.hidden = analises.length > 0;
+    atualizarLembrete(analises);
   }, 'Não foi possível ler as análises salvas');
+}
+
+// Depois de restaurar: se a cópia trouxe uma versão mais nova da análise aberta,
+// mostra a nova. Se havia mudanças não salvas, elas ficam na tela como uma
+// análise separada, para nenhuma das duas se perder.
+function aoRestaurar(atualizadas) {
+  const nova = atualizadas.find((analise) => analise.id === idAberto);
+  if (nova && alterada) {
+    idAberto = null;
+    guardarRascunho();
+  } else if (nova) {
+    acoes.aplicar(nova);
+    guardarRascunho();
+  }
+  atualizarLista();
 }
 
 export function iniciarAnalises(acoesDoApp) {
@@ -179,6 +196,7 @@ export function iniciarAnalises(acoesDoApp) {
 
   recuperarRascunho();
   atualizarLista();
+  iniciarCopia(aoRestaurar);
 
   // Um ouvinte só, no conteúdo todo: qualquer campo alterado guarda o rascunho.
   const conteudo = $('.conteudo');
