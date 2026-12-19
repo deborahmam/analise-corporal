@@ -21,11 +21,12 @@
         <p class="marca-nome">Análise Corporal</p>
       </div>
 
-      <!-- Escondido até existir a função de salvar -->
-      <div class="topo-acoes" hidden>
-        <span class="estado-rascunho" role="status">Rascunho salvo</span>
-        <button type="button" class="botao botao-secundario">Voltar</button>
-        <button type="button" class="botao">Salvar análise</button>
+      <!-- Aparece quando a configuração carrega (analises.js) -->
+      <div id="topo-acoes" class="topo-acoes" hidden>
+        <span id="estado-rascunho" class="estado-rascunho" role="status"></span>
+        <!-- "Voltar" fica escondido até existirem outras telas -->
+        <button type="button" class="botao botao-secundario" hidden>Voltar</button>
+        <button type="button" id="botao-salvar" class="botao botao-secundario">Salvar análise</button>
       </div>
     </div>
   </header>
@@ -40,10 +41,24 @@
       <p id="status-config" class="status" role="status">Carregando configuração...</p>
     </div>
 
+    <!-- Análises guardadas neste navegador, preenchidas pelo analises.js -->
+    <details id="analises-salvas" class="cartao analises-salvas" hidden>
+      <summary class="recolhivel-titulo">
+        <h2>Análises salvas <span id="analises-quantidade"></span></h2>
+        <span class="seta" aria-hidden="true"></span>
+      </summary>
+      <p id="analises-vazia" class="dica">Nenhuma análise salva ainda.</p>
+      <ul id="analises-lista" class="analises-lista"></ul>
+      <button type="button" id="botao-nova" class="botao botao-secundario">Nova análise</button>
+      <p class="dica nota-analises">
+        As análises ficam só neste navegador, neste computador. Limpar os dados do navegador apaga todas.
+      </p>
+    </details>
+
     <!-- Contexto: anamnese e foto -->
     <section class="contexto" aria-label="Cliente">
       <article class="cartao" aria-labelledby="titulo-pessoa">
-        <h2 id="titulo-pessoa">Informações da pessoa</h2>
+        <h2 id="titulo-pessoa" tabindex="-1">Informações da pessoa</h2>
 
         <!-- O nome fica sempre visível -->
         <div class="campo">

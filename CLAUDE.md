@@ -39,8 +39,8 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   (sinal "A" + "Análise Corporal"), abertura, cartão "Informações da pessoa"
   (nome + um campo por assunto da anamnese, a analista digita o que for
   relevante) e cartão "Foto de rosto" (só na tela, não é salva nem enviada).
-- Botões "Rascunho salvo / Voltar / Salvar análise" existem no topo, mas ficam
-  escondidos (hidden) até criarmos a função de salvar.
+- Topo: estado do rascunho e "Salvar análise". "Voltar" fica escondido (hidden)
+  até existirem outras telas.
 - Menu (barra lateral) só quando houver outras telas.
 - Pontuação em abas (mesma tela no computador e no celular):
   abas das regiões > cartão da região > abas dos traços > bloco com 3 caixas
@@ -68,7 +68,10 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Gráfico de barras VERTICAIS (Chart.js) com a porcentagem de cada traço,
   da maior para a menor, com o número escrito em cima de cada barra.
   Cores dos traços nas variáveis --trait-* do CSS (não no JSON).
-- Uma análise por vez: nada é salvo, ao fechar a página os dados somem.
+- Salvar: tudo fica no navegador (localStorage), nada vai para a internet.
+  Rascunho automático a cada mudança + "Salvar análise" na lista "Análises salvas".
+  Guarda nome, versão, anamnese, notas e lateralidade. A foto NÃO é salva e some
+  ao trocar de análise. Só se salva com o nome preenchido.
 - Resultado: descrição de cada traço, em ordem da maior para a menor porcentagem.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.
 - PDF de dois jeitos: botão de imprimir (CSS de impressão, "Salvar como PDF")
@@ -105,7 +108,7 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   lateralidade), D (Mapa de Caracteres).
 - Menu (barra lateral) quando houver outras telas.
 - E: lateralidade e indicadores no resultado, indicadores no PDF.
-- Depois: salvar análises.
+- Feito: salvar análises no navegador. Falta a cópia de segurança em arquivo.
 
 ## Nunca
 - Nunca copie textos reais do método para o código ou para o exemplo.json.

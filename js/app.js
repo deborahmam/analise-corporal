@@ -1,13 +1,14 @@
 import { carregarConfiguracao } from './config.js';
 import { somarParte, situacaoDaParte } from './calculos.js';
-import { iniciarFoto } from './foto.js';
+import { iniciarFoto, limparFoto } from './foto.js';
 import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
 import { desenharResultado } from './resultado.js';
 import { mostrarIndicadores } from './indicadores.js';
 import { montarMapa, atualizarMapa } from './mapa.js';
 import { iniciarRelatorio } from './relatorio.js';
 import { mostrarLateralidade } from './lateralidade.js';
-import { aoMudarVersao } from './versao.js';
+import { aoMudarVersao, lerVersao } from './versao.js';
+import { iniciarAnalises } from './analises.js';
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -442,6 +443,57 @@ function mostrarResultado() {
   elementos.tituloResultado.focus();
 }
 
+// ---------- Guardar e reabrir uma análise ----------
+
+const camposDaAnamnese = document.querySelectorAll('textarea[id^="anamnese-"]');
+const campoNome = $('#nome-cliente');
+
+// Junta tudo o que deve ser salvo (a foto fica de fora).
+function coletarAnalise() {
+  return {
+    nome: campoNome.value.trim(),
+    versao: lerVersao(),
+    anamnese: Object.fromEntries([...camposDaAnamnese].map((campo) => [campo.id, campo.value])),
+    pontos,
+    lateralidade,
+    indiceParte,
+  };
+}
+
+// Começa do zero e copia só as notas válidas do que estava salvo.
+function recuperarPontos(salvos) {
+  const novosPontos = criarPontosZerados();
+  for (const [idParte, notas] of Object.entries(novosPontos)) {
+    for (const idTraco of Object.keys(notas)) {
+      notas[idTraco] = lerPontos(String(salvos?.[idParte]?.[idTraco] ?? '')) ?? 0;
+    }
+  }
+  return novosPontos;
+}
+
+// Coloca na tela uma análise guardada. Com {} a tela volta a ficar em branco.
+function aplicarAnalise(analise) {
+  campoNome.value = analise.nome ?? '';
+  $(`input[name="versao-texto"][value="${analise.versao === 'masculina' ? 'masculina' : 'feminina'}"]`).checked = true;
+  for (const campo of camposDaAnamnese) campo.value = analise.anamnese?.[campo.id] ?? '';
+  limparFoto(); // a foto é de outra pessoa
+
+  pontos = recuperarPontos(analise.pontos);
+  lateralidade = { ...analise.lateralidade };
+  tracoAberto = config.tracos[0].id;
+  fecharRevisao();
+  irParaParte(config.partes[analise.indiceParte] ? analise.indiceParte : 0);
+  atualizarMapa(config, pontos);
+}
+
+function contarCompletas(pontosSalvos) {
+  const notas = recuperarPontos(pontosSalvos);
+  const completas = config.partes.filter(
+    (parte) => situacaoDaParte(notas[parte.id], config.pontosPorParte) === 'completa'
+  );
+  return { completas: completas.length, total: config.partes.length };
+}
+
 // ---------- Início ----------
 
 async function iniciar() {
@@ -490,6 +542,7 @@ async function iniciar() {
 
   elementos.etapa.hidden = false;
   atualizarTela();
+  iniciarAnalises({ coletar: coletarAnalise, aplicar: aplicarAnalise, contarCompletas });
 }
 
 iniciar();

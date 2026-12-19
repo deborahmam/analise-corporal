@@ -1,17 +1,30 @@
 // Foto de rosto da cliente.
 // A foto só aparece na tela: não é salva nem enviada para lugar nenhum.
+const botaoEscolher = document.querySelector('#botao-escolher-foto');
+const entradaArquivo = document.querySelector('#arquivo-foto');
+const imagem = document.querySelector('#foto-cliente');
+const textoVazio = document.querySelector('#foto-vazia');
+const botaoAmpliar = document.querySelector('#botao-ampliar-foto');
+const dialogo = document.querySelector('#dialogo-foto');
+const imagemAmpliada = document.querySelector('#foto-ampliada');
+const botaoFechar = document.querySelector('#botao-fechar-foto');
+
+let enderecoAtual = null;
+
+// Tira a foto da tela, ao trocar de análise.
+export function limparFoto() {
+  if (enderecoAtual) URL.revokeObjectURL(enderecoAtual);
+  enderecoAtual = null;
+  entradaArquivo.value = ''; // permite escolher o mesmo arquivo de novo
+  imagem.removeAttribute('src');
+  imagemAmpliada.removeAttribute('src');
+  imagem.hidden = true;
+  textoVazio.hidden = false;
+  botaoAmpliar.hidden = true;
+  botaoEscolher.textContent = 'Escolher foto';
+}
+
 export function iniciarFoto() {
-  const botaoEscolher = document.querySelector('#botao-escolher-foto');
-  const entradaArquivo = document.querySelector('#arquivo-foto');
-  const imagem = document.querySelector('#foto-cliente');
-  const textoVazio = document.querySelector('#foto-vazia');
-  const botaoAmpliar = document.querySelector('#botao-ampliar-foto');
-  const dialogo = document.querySelector('#dialogo-foto');
-  const imagemAmpliada = document.querySelector('#foto-ampliada');
-  const botaoFechar = document.querySelector('#botao-fechar-foto');
-
-  let enderecoAtual = null;
-
   // O campo de arquivo fica escondido; o botão abre a janela de escolha.
   botaoEscolher.addEventListener('click', () => entradaArquivo.click());
 
