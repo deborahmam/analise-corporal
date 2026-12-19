@@ -3,8 +3,11 @@ import { somarParte, situacaoDaParte } from './calculos.js';
 import { iniciarFoto } from './foto.js';
 import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
 import { desenharResultado } from './resultado.js';
+import { mostrarIndicadores } from './indicadores.js';
 import { montarMapa, atualizarMapa } from './mapa.js';
 import { iniciarRelatorio } from './relatorio.js';
+import { mostrarLateralidade } from './lateralidade.js';
+import { aoMudarVersao } from './versao.js';
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -434,6 +437,8 @@ function mostrarResultado() {
   elementos.etapa.hidden = true;
   elementos.resultado.hidden = false; // precisa estar visível antes de desenhar
   desenharResultado(config, pontos);
+  mostrarLateralidade(config, lateralidade);
+  mostrarIndicadores(config, pontos);
   elementos.tituloResultado.focus();
 }
 
@@ -464,6 +469,10 @@ async function iniciar() {
   montarMapa(config);
   atualizarMapa(config, pontos);
   iniciarRelatorio(config, () => pontos);
+  // Trocar a versão com o resultado aberto já atualiza os nomes na tela.
+  aoMudarVersao(() => {
+    if (!elementos.resultado.hidden) mostrarIndicadores(config, pontos);
+  });
 
   elementos.botaoAnterior.addEventListener('click', () => {
     tentarIrPara(indiceParte - 1);

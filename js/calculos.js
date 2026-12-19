@@ -38,3 +38,26 @@ export function calcularResultado(tracos, pontos, maximo) {
     })
     .sort((a, b) => b.total - a.total);
 }
+
+// Indicador extra: soma dos totais dos traços, cada um com o seu peso
+// (1 = inteiro, 0.5 = metade). Só divide no fim, sem arredondar no meio.
+export function calcularIndicador(pesos, pontos, maximo) {
+  const soma = Object.entries(pesos).reduce(
+    (parcial, [idTraco, peso]) => parcial + totalDoTraco(pontos, idTraco) * peso,
+    0
+  );
+  return calcularPorcentagem(soma, maximo);
+}
+
+// Faixa do valor: a última cujo mínimo já foi alcançado.
+// As faixas vêm em ordem, da menor para a maior.
+export function acharFaixa(valor, faixas) {
+  return faixas.findLast((faixa) => valor >= faixa.minimo);
+}
+
+// Id da faixa que dá a cor. No indicador invertido (quanto maior, pior) a cor
+// vem da faixa oposta: a mais alta usa a cor da mais baixa.
+export function corDaFaixa(faixa, faixas, invertido = false) {
+  const indice = faixas.indexOf(faixa);
+  return faixas[invertido ? faixas.length - 1 - indice : indice].id;
+}

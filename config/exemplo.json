@@ -260,5 +260,78 @@
         "expressao": "Exemplo: expressão de pernas para o traço Rígido"
       }
     }
-  }
+  },
+  "faixas": [
+    {
+      "id": "super-baixa",
+      "nome": "Super baixa",
+      "minimo": 0
+    },
+    {
+      "id": "baixa",
+      "nome": "Baixa",
+      "minimo": 10
+    },
+    {
+      "id": "moderada",
+      "nome": "Moderada",
+      "minimo": 25
+    },
+    {
+      "id": "alta",
+      "nome": "Alta",
+      "minimo": 50
+    },
+    {
+      "id": "super-alta",
+      "nome": "Super alta",
+      "minimo": 75
+    }
+  ],
+  "indicadores": [
+    {
+      "nome": "Exemplo: grupo A",
+      "itens": [
+        {
+          "nome": "Exemplo: indicador 1",
+          "pesos": {
+            "esquizoide": 1
+          }
+        },
+        {
+          "nome": "Exemplo: indicador 2",
+          "pesos": {
+            "oral": 1
+          }
+        },
+        {
+          "nome": "Exemplo: indicador 3",
+          "pesos": {
+            "psicopata": 1
+          }
+        }
+      ]
+    },
+    {
+      "nome": "Exemplo: grupo B",
+      "ordenar": true,
+      "itens": [
+        {
+          "nome": "Exemplo: indicador invertido",
+          "pesos": {
+            "esquizoide": 1,
+            "oral": 0.5
+          },
+          "invertido": true
+        },
+        {
+          "nome": "Exemplo: indicador 4, para {ela|ele}",
+          "pesos": {
+            "esquizoide": 1,
+            "oral": 1
+          }
+        }
+      ]
+    }
+  ]
 }

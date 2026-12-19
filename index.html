@@ -51,9 +51,9 @@
           <input id="nome-cliente" type="text" autocomplete="off">
         </div>
 
-        <!-- Escolhe a forma dos textos do PDF (ex.: "mesma" ou "mesmo") -->
+        <!-- Escolhe a forma dos textos do resultado e do PDF (ex.: "mesma" ou "mesmo") -->
         <fieldset class="campo campo-versao">
-          <legend>Versão do texto do PDF</legend>
+          <legend>Versão do texto</legend>
           <div class="opcoes">
             <label class="opcao"><input type="radio" name="versao-texto" value="feminina" checked> Feminina</label>
             <label class="opcao"><input type="radio" name="versao-texto" value="masculina"> Masculina</label>
@@ -221,7 +221,7 @@
           <h3 id="titulo-revisao" tabindex="-1"></h3>
           <p>Ajuste as notas até a soma dar 10.</p>
 
-          <table class="tabela-revisao">
+          <table class="tabela-simples">
             <caption class="visualmente-oculto">Notas desta região</caption>
             <thead>
               <tr><th scope="col">Traço</th><th scope="col">Nota</th></tr>
@@ -272,6 +272,19 @@
 
       <h3>Totais por traço</h3>
       <ol id="lista-resultado" class="lista-resultado"></ol>
+      <!-- Lateralidade: só na tela, não vai para o PDF -->
+      <h3 id="titulo-lateralidade">Lateralidade</h3>
+      <table id="resultado-lateralidade" class="tabela-simples" aria-labelledby="titulo-lateralidade" hidden>
+        <thead>
+          <tr><th scope="col">Região</th><th scope="col">Lado</th><th scope="col">Traço</th></tr>
+        </thead>
+        <tbody id="lateralidade-linhas"></tbody>
+      </table>
+      <p id="lateralidade-vazia" class="dica">Nenhuma lateralidade evidente.</p>
+
+      <!-- Indicadores extras, preenchidos pelo indicadores.js -->
+      <div id="indicadores"></div>
+
       <div class="resultado-acoes">
         <button type="button" id="botao-imprimir" class="botao">Imprimir ou salvar em PDF</button>
         <button type="button" id="botao-voltar" class="botao botao-secundario">← Voltar e corrigir</button>
@@ -291,6 +304,11 @@
     <section>
       <h2>Introdução</h2>
       <div id="relatorio-introducao"></div>
+    </section>
+
+    <section>
+      <h2>Seus indicadores</h2>
+      <div id="relatorio-indicadores" class="relatorio-indicadores"></div>
     </section>
 
     <section class="relatorio-inteiro">

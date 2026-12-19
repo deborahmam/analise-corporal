@@ -58,7 +58,13 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   Porcentagem sempre sobre 60, igual ao resultado final.
 - Os 5 traços NÃO têm faixas. Faixas (Super baixa, Baixa, Moderada, Alta,
   Super alta) existem só nos indicadores extras (ex.: ambição, dependência
-  emocional), que ainda vão ser criados.
+  emocional).
+- Polaridades em ordem de porcentagem, a maior primeiro ("ordenar": true no JSON).
+- Indicadores extras: nomes, pesos e limites das faixas ficam no JSON
+  ("indicadores" e "faixas"); as fórmulas reais só no real.json.
+  Sem arredondar no meio: a faixa usa o valor exato, só a exibição arredonda.
+  "invertido": true troca só a cor (quanto maior, pior), não o nome da faixa.
+  Cor da faixa só no quadradinho (--faixa-* do CSS), com o nome sempre escrito.
 - Gráfico de barras VERTICAIS (Chart.js) com a porcentagem de cada traço,
   da maior para a menor, com o número escrito em cima de cada barra.
   Cores dos traços nas variáveis --trait-* do CSS (não no JSON).
@@ -67,13 +73,15 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Empate de porcentagem: segue a ordem fixa Esquizoide, Oral, Psicopata, Masoquista, Rígido.
 - PDF de dois jeitos: botão de imprimir (CSS de impressão, "Salvar como PDF")
   e botão de baixar direto com jsPDF.
-- Ordem do PDF: introdução > tabela dos 5 traços (voz, fase, recurso, dor) >
+- Ordem do PDF: introdução > indicadores (sem a fórmula) > tabela dos 5 traços (voz, fase, recurso, dor) >
   gráfico > resumo de cada traço (resumo, características, necessidades,
   atenção, nota), da maior para a menor porcentagem > texto "importante".
-  Esses textos só aparecem no PDF, não no painel.
+  Os textos só aparecem no PDF, não no painel.
 - PDF pela impressão: js/relatorio.js preenche o #relatorio (escondido na tela).
   Falta o botão de baixar direto com jsPDF.
-- Textos do PDF em duas versões, feminina e masculina, escolhidas em
+- Lateralidade no resultado: só na tela (js/lateralidade.js), só as regiões em
+  que é evidente. Não vai para o PDF.
+- Textos em duas versões, feminina e masculina, escolhidas em
   "Informações da pessoa". No JSON: {feminino|masculino}, ex.: {mesma|mesmo}.
 - Não vai existir traço com 0%: o PDF mostra sempre os 5 traços.
 - Para testar, abrir com a extensão Live Server do VS Code (o fetch do JSON não funciona abrindo o arquivo direto).
@@ -96,9 +104,7 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Feitas: A (visual), B (topo, anamnese, foto), C (abas, notas, revisão,
   lateralidade), D (Mapa de Caracteres).
 - Menu (barra lateral) quando houver outras telas.
-- E: outros resultados (lateralidade, ordens de resposta, polaridades,
-  necessidades básicas, ambição, dependência emocional) com faixas.
-  As fórmulas vêm da analista.
+- E: lateralidade e indicadores no resultado, indicadores no PDF.
 - Depois: salvar análises.
 
 ## Nunca

@@ -28,6 +28,12 @@
   --trait-p: #3F6E9A;
   --trait-r: #8C8272;
   --trait-o: var(--gold-500);
+  /* Faixas dos indicadores (cores escolhidas pela analista) */
+  --faixa-super-baixa: #FC0D1B;
+  --faixa-baixa: #F4CCCD;
+  --faixa-moderada: #FFE49E;
+  --faixa-alta: #D9E9D4;
+  --faixa-super-alta: #2AFC2E;
   --overlay: rgba(20, 38, 63, 0.48);
 
   /* Fontes */
@@ -67,6 +73,13 @@
 [data-traco="psicopata"]  { --cor-traco: var(--trait-p); }
 [data-traco="masoquista"] { --cor-traco: var(--trait-m); }
 [data-traco="rigido"]     { --cor-traco: var(--trait-r); }
+
+/* Cor de cada faixa dos indicadores */
+[data-faixa="super-baixa"] { --cor-faixa: var(--faixa-super-baixa); }
+[data-faixa="baixa"]       { --cor-faixa: var(--faixa-baixa); }
+[data-faixa="moderada"]    { --cor-faixa: var(--faixa-moderada); }
+[data-faixa="alta"]        { --cor-faixa: var(--faixa-alta); }
+[data-faixa="super-alta"]  { --cor-faixa: var(--faixa-super-alta); }
 
 /* ---------- Reset simples ---------- */
 *,
@@ -933,7 +946,7 @@ textarea.campo-curto {
 
 /* Campo de nota: estreito, número centralizado */
 .celula-nota input,
-.tabela-revisao input {
+.tabela-simples input {
   width: 88px;
   text-align: center;
   font-weight: 600;
@@ -996,19 +1009,19 @@ textarea.campo-curto {
   margin: var(--space-1) 0 var(--space-2);
 }
 
-.tabela-revisao {
+.tabela-simples {
   width: 100%;
   margin-top: var(--space-4);
   border-collapse: collapse;
 }
 
-.tabela-revisao th,
-.tabela-revisao td {
+.tabela-simples th,
+.tabela-simples td {
   padding: var(--space-2) 0;
   text-align: left;
 }
 
-.tabela-revisao thead th {
+.tabela-simples thead th {
   font-size: 13px;
   line-height: 18px;
   text-transform: uppercase;
@@ -1016,7 +1029,7 @@ textarea.campo-curto {
   color: var(--text-muted);
 }
 
-.tabela-revisao tbody tr {
+.tabela-simples tbody tr {
   border-top: 1px solid var(--sand-300);
 }
 
@@ -1079,6 +1092,65 @@ textarea.campo-curto {
   background-color: var(--cor-traco);
 }
 
+/* Indicadores extras: um cartão para cada, dois por linha */
+.indicadores-lista {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--sand-300);
+  border-radius: var(--radius-md);
+}
+
+.indicador-nome {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* Vai para o pé do cartão, para alinhar com o vizinho de nome mais longo */
+.indicador-valor {
+  margin-top: auto;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.indicador-faixa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Quadradinho com a cor da faixa; a borda ajuda a ver as cores claras */
+.indicador-faixa::before {
+  content: "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gray-500);
+  border-radius: 3px;
+  background-color: var(--cor-faixa);
+}
+
+.indicador-formula {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
 .resultado-acoes {
   display: flex;
   flex-wrap: wrap;
@@ -1119,6 +1191,11 @@ textarea.campo-curto {
 
   .grafico-container {
     height: 360px;
+  }
+
+  /* Grupo com exatamente três indicadores: os três na mesma linha */
+  .indicadores-lista:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* Três caixas lado a lado */
@@ -1232,6 +1309,20 @@ textarea.campo-curto {
   .relatorio-traco,
   .relatorio-importante {
     break-inside: avoid;
+  }
+
+  /* Grupos de indicadores: um grupo nunca é cortado entre duas folhas */
+  .relatorio-indicadores > section {
+    margin-top: var(--space-4);
+    break-inside: avoid;
+  }
+
+  .relatorio .indicador p {
+    margin-top: 0;
+  }
+
+  .relatorio .indicador .indicador-valor {
+    margin-top: auto; /* alinha os valores dos cartões vizinhos */
   }
 
   .relatorio-tabela {
