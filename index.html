@@ -51,6 +51,15 @@
           <input id="nome-cliente" type="text" autocomplete="off">
         </div>
 
+        <!-- Escolhe a forma dos textos do PDF (ex.: "mesma" ou "mesmo") -->
+        <fieldset class="campo campo-versao">
+          <legend>Versão do texto do PDF</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="versao-texto" value="feminina" checked> Feminina</label>
+            <label class="opcao"><input type="radio" name="versao-texto" value="masculina"> Masculina</label>
+          </div>
+        </fieldset>
+
         <!-- Só a anamnese abre e fecha: clique no título. Para começar aberta, use <details open> -->
         <details class="recolhivel">
           <summary class="recolhivel-titulo">
@@ -263,8 +272,54 @@
 
       <h3>Totais por traço</h3>
       <ol id="lista-resultado" class="lista-resultado"></ol>
-      <button type="button" id="botao-voltar" class="botao botao-secundario">← Voltar e corrigir</button>
+      <div class="resultado-acoes">
+        <button type="button" id="botao-imprimir" class="botao">Imprimir ou salvar em PDF</button>
+        <button type="button" id="botao-voltar" class="botao botao-secundario">← Voltar e corrigir</button>
+      </div>
+      <p class="dica resultado-dica">Para salvar, escolha "Salvar como PDF" na janela de impressão.</p>
     </section>
   </main>
+
+  <!-- Relatório: escondido na tela, só aparece na impressão. Preenchido pelo relatorio.js -->
+  <article id="relatorio" class="relatorio">
+    <header class="relatorio-topo">
+      <p class="sobretitulo">Análise Corporal</p>
+      <h1 id="relatorio-nome"></h1>
+      <p id="relatorio-data" class="dica"></p>
+    </header>
+
+    <section>
+      <h2>Introdução</h2>
+      <div id="relatorio-introducao"></div>
+    </section>
+
+    <section class="relatorio-inteiro">
+      <h2>Os cinco traços</h2>
+      <table class="relatorio-tabela">
+        <thead>
+          <tr>
+            <th scope="col">Traço</th>
+            <th scope="col">Voz</th>
+            <th scope="col">Fase</th>
+            <th scope="col">Recurso</th>
+            <th scope="col">Dor</th>
+          </tr>
+        </thead>
+        <tbody id="relatorio-tabela"></tbody>
+      </table>
+    </section>
+
+    <section class="relatorio-inteiro">
+      <h2>Seu mapa</h2>
+      <canvas id="relatorio-grafico" width="640" height="320" role="img"></canvas>
+    </section>
+
+    <section>
+      <h2>Resumo dos traços</h2>
+      <div id="relatorio-resumos"></div>
+    </section>
+
+    <p id="relatorio-importante" class="relatorio-importante"></p>
+  </article>
 </body>
 </html>

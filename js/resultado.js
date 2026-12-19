@@ -17,6 +17,7 @@ const elementos = {
 };
 
 let grafico = null; // guardamos o gráfico para poder apagar e desenhar de novo
+let graficoNoPapel = null;
 
 export function formatarPorcentagem(valor) {
   return `${valor.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
@@ -50,15 +51,8 @@ const pluginNumerosNasBarras = {
   },
 };
 
-function desenharGrafico(resultado) {
-  // O Chart.js vem da internet; sem conexão ele não carrega.
-  if (!window.Chart) {
-    elementos.avisoGrafico.hidden = false;
-    return;
-  }
-
-  if (grafico) grafico.destroy(); // apaga o anterior (ao voltar e corrigir)
-
+// Receita do gráfico, usada na tela e no papel.
+function montarReceitaDoGrafico(resultado) {
   const corTexto = lerCorDoCss('--ink');
   const corGrade = lerCorDoCss('--sand-300');
   const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,7 +62,7 @@ function desenharGrafico(resultado) {
   const maiorPorcentagem = resultado[0].porcentagem;
   const topoDoEixo = Math.min(100, Math.ceil((maiorPorcentagem + 5) / 10) * 10);
 
-  grafico = new window.Chart(elementos.grafico, {
+  return {
     type: 'bar', // barras verticais
     data: {
       labels: resultado.map((item) => item.traco.nome),
@@ -103,13 +97,39 @@ function desenharGrafico(resultado) {
       },
     },
     plugins: [pluginNumerosNasBarras],
-  });
+  };
+}
 
-  // Descrição do gráfico para leitores de tela.
+// Descrição do gráfico para leitores de tela.
+function descreverGrafico(canvas, resultado) {
   const resumo = resultado
     .map((item) => `${item.traco.nome} ${formatarPorcentagem(item.porcentagem)}`)
     .join(', ');
-  elementos.grafico.setAttribute('aria-label', `Gráfico de barras: ${resumo}`);
+  canvas.setAttribute('aria-label', `Gráfico de barras: ${resumo}`);
+}
+
+function desenharGrafico(resultado) {
+  // O Chart.js vem da internet; sem conexão ele não carrega.
+  if (!window.Chart) {
+    elementos.avisoGrafico.hidden = false;
+    return;
+  }
+
+  if (grafico) grafico.destroy(); // apaga o anterior (ao voltar e corrigir)
+  grafico = new window.Chart(elementos.grafico, montarReceitaDoGrafico(resultado));
+  descreverGrafico(elementos.grafico, resultado);
+}
+
+// Versão para imprimir: tamanho fixo, sem animação e com o dobro de nitidez.
+export function desenharGraficoNoPapel(canvas, resultado) {
+  canvas.hidden = !window.Chart; // sem o Chart.js, as porcentagens saem nos resumos
+  if (!window.Chart) return;
+
+  if (graficoNoPapel) graficoNoPapel.destroy();
+  const receita = montarReceitaDoGrafico(resultado);
+  Object.assign(receita.options, { responsive: false, animation: false, devicePixelRatio: 2 });
+  graficoNoPapel = new window.Chart(canvas, receita);
+  descreverGrafico(canvas, resultado);
 }
 
 function mostrarListaDeTotais(resultado) {
@@ -128,10 +148,14 @@ function mostrarListaDeTotais(resultado) {
   );
 }
 
+export function obterResultado(config, pontos) {
+  const maximo = config.pontosPorParte * config.partes.length; // 60
+  return calcularResultado(config.tracos, pontos, maximo);
+}
+
 // Desenha o gráfico e a lista. A seção do resultado precisa estar visível antes.
 export function desenharResultado(config, pontos) {
-  const maximo = config.pontosPorParte * config.partes.length; // 60
-  const resultado = calcularResultado(config.tracos, pontos, maximo);
+  const resultado = obterResultado(config, pontos);
   desenharGrafico(resultado);
   mostrarListaDeTotais(resultado);
 }

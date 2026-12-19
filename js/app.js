@@ -4,6 +4,7 @@ import { iniciarFoto } from './foto.js';
 import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
 import { desenharResultado } from './resultado.js';
 import { montarMapa, atualizarMapa } from './mapa.js';
+import { iniciarRelatorio } from './relatorio.js';
 
 const $ = (seletor) => document.querySelector(seletor);
 
@@ -462,6 +463,7 @@ async function iniciar() {
   montarLateralidade();
   montarMapa(config);
   atualizarMapa(config, pontos);
+  iniciarRelatorio(config, () => pontos);
 
   elementos.botaoAnterior.addEventListener('click', () => {
     tentarIrPara(indiceParte - 1);

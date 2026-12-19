@@ -220,6 +220,15 @@ textarea {
   border: 2px solid var(--danger-700);
 }
 
+.campo-versao legend {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.campo-versao .opcoes {
+  margin-top: 0;
+}
+
 .dica {
   font-size: 14px;
   line-height: 20px;
@@ -1070,8 +1079,20 @@ textarea.campo-curto {
   background-color: var(--cor-traco);
 }
 
-#resultado .botao {
+.resultado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-top: var(--space-5);
+}
+
+.resultado-dica {
+  margin-top: var(--space-2);
+}
+
+/* O relatório só existe no papel (veja a parte de impressão, no fim) */
+.relatorio {
+  display: none;
 }
 
 /* ---------- Telas a partir de 680px ---------- */
@@ -1158,5 +1179,114 @@ textarea.campo-curto {
 
   .foto-moldura {
     aspect-ratio: 4 / 5;
+  }
+}
+
+/* ---------- Impressão / Salvar como PDF ---------- */
+@page {
+  size: A4;
+  margin: 16mm 15mm;
+}
+
+@media print {
+  body {
+    background-color: var(--surface);
+  }
+
+  /* Com o resultado aberto, sai só o relatório */
+  .imprimir-relatorio .topo,
+  .imprimir-relatorio .conteudo {
+    display: none;
+  }
+
+  .imprimir-relatorio .relatorio {
+    display: block;
+    /* Mantém as cores de fundo e das barras no papel */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .relatorio-topo {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--sand-300);
+  }
+
+  .relatorio > section {
+    margin-top: var(--space-5);
+  }
+
+  /* Título nunca fica sozinho no fim da folha */
+  .relatorio h2,
+  .relatorio-traco-cabecalho {
+    break-after: avoid;
+  }
+
+  .relatorio p {
+    margin-top: var(--space-2);
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Blocos que não podem ser cortados entre duas folhas */
+  .relatorio-inteiro,
+  .relatorio-traco,
+  .relatorio-importante {
+    break-inside: avoid;
+  }
+
+  .relatorio-tabela {
+    width: 100%;
+    margin-top: var(--space-3);
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .relatorio-tabela th,
+  .relatorio-tabela td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--sand-300);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .relatorio-tabela thead th {
+    background-color: var(--navy-50);
+  }
+
+  .relatorio-tabela tbody th {
+    border-left: 4px solid var(--cor-traco);
+  }
+
+  .relatorio canvas {
+    height: auto !important; /* mantém a proporção se a folha for estreita */
+    margin: var(--space-3) auto 0;
+  }
+
+  .relatorio-traco {
+    margin-top: var(--space-4);
+    padding-left: var(--space-4);
+    border-left: 4px solid var(--cor-traco);
+  }
+
+  .relatorio-traco-cabecalho {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .relatorio-nota {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  .relatorio .relatorio-importante {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border: 1px solid var(--gold-200);
+    border-radius: var(--radius-md);
+    background-color: var(--gold-100);
   }
 }

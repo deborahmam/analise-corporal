@@ -71,6 +71,11 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   gráfico > resumo de cada traço (resumo, características, necessidades,
   atenção, nota), da maior para a menor porcentagem > texto "importante".
   Esses textos só aparecem no PDF, não no painel.
+- PDF pela impressão: js/relatorio.js preenche o #relatorio (escondido na tela).
+  Falta o botão de baixar direto com jsPDF.
+- Textos do PDF em duas versões, feminina e masculina, escolhidas em
+  "Informações da pessoa". No JSON: {feminino|masculino}, ex.: {mesma|mesmo}.
+- Não vai existir traço com 0%: o PDF mostra sempre os 5 traços.
 - Para testar, abrir com a extensão Live Server do VS Code (o fetch do JSON não funciona abrindo o arquivo direto).
 
 ## Visual
