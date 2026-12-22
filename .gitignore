@@ -1,6 +1,9 @@
 # Textos reais do método: nunca vão para o Git
 config/real.json
 
+# Número de WhatsApp real da anamnese: nunca vai para o Git
+config/contato.json
+
 # Arquivo automático do Mac
 .DS_Store
 

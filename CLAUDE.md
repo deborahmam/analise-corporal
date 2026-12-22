@@ -32,7 +32,9 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   A anamnese serve de guia para a analista e NÃO entra no PDF.
 - A anamnese fica em anamnese.html (separada do painel, que é o index.html).
   A cliente envia pelo botão "Enviar pelo WhatsApp" (link wa.me com o texto pronto).
-  O número fica em js/anamnese.js.
+  O número real fica em config/contato.json ({"whatsapp": "55..."}), fora do Git.
+  Sem o arquivo (GitHub Pages), usa um número fictício e mostra "versão de
+  demonstração". A anamnese real para as clientes fica fora do GitHub (ex.: VPS).
 - Antes do botão de envio, o cartão "Fotos e vídeo" (5 fotos + vídeo do rosto:
   sério 5 s, sorrindo 5 s, sério). Texto da analista, não do método. A cliente
   manda as fotos e o vídeo na mesma conversa (o link wa.me só leva texto), e a
@@ -121,5 +123,6 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - Nunca copie textos reais do método para o código ou para o exemplo.json.
   O exemplo.json usa só textos de exemplo.
 - Nunca use nomes ou dados de clientes reais. Use clientes fictícios.
-- Nunca adicione config/real.json ao Git.
+- Nunca adicione config/real.json nem config/contato.json ao Git.
+- Nunca escreva o número de WhatsApp real no código.
 - Nunca coloque o nome da analista no projeto (nem no topo, nem no título).

@@ -364,6 +364,16 @@ textarea {
   margin-top: var(--space-1);
 }
 
+/* Faixa da versão de demonstração da anamnese */
+.aviso-demonstracao {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius-md);
+  background-color: var(--gold-100);
+  font-weight: 600;
+}
+
 .aviso {
   font-size: 14px;
   line-height: 20px;

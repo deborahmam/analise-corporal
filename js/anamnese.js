@@ -1,5 +1,23 @@
-// Número da analista no formato internacional: 55 + DDD + número, só dígitos.
-const NUMERO_WHATSAPP = '5500000000000';
+// O número real fica em config/contato.json, fora do Git:
+//   { "whatsapp": "55DDDNUMERO" }   (55 + DDD + número, só dígitos)
+// Sem esse arquivo (como no GitHub Pages), usa um número fictício e mostra
+// o aviso de demonstração, para ninguém mandar respostas reais por engano.
+const NUMERO_FICTICIO = '5500000000000';
+
+async function carregarNumero() {
+  try {
+    const resposta = await fetch('config/contato.json');
+    if (!resposta.ok) return null;
+    const { whatsapp } = await resposta.json();
+    return /^\d{12,13}$/.test(whatsapp) ? whatsapp : null;
+  } catch (erro) {
+    return null; // sem o arquivo ou com erro de escrita: fica a demonstração
+  }
+}
+
+const numeroReal = await carregarNumero();
+const NUMERO_WHATSAPP = numeroReal ?? NUMERO_FICTICIO;
+document.querySelector('#aviso-demonstracao').hidden = Boolean(numeroReal);
 
 const formulario = document.querySelector('#form-anamnese');
 const perguntaGestante = document.querySelector('#pergunta-gestante');
