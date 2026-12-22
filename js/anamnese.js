@@ -59,6 +59,9 @@ function montarMensagem() {
     linhas.push('', `*Observações:* ${observacoes}`);
   }
 
+  // Lembra a cliente de mandar as fotos e o vídeo logo depois
+  linhas.push('', 'A seguir, envio as fotos e o vídeo conforme as orientações.');
+
   return linhas.join('\n');
 }
 

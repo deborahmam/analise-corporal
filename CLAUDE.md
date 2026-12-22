@@ -33,6 +33,10 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 - A anamnese fica em anamnese.html (separada do painel, que é o index.html).
   A cliente envia pelo botão "Enviar pelo WhatsApp" (link wa.me com o texto pronto).
   O número fica em js/anamnese.js.
+- Antes do botão de envio, o cartão "Fotos e vídeo" (5 fotos + vídeo do rosto:
+  sério 5 s, sorrindo 5 s, sério). Texto da analista, não do método. A cliente
+  manda as fotos e o vídeo na mesma conversa (o link wa.me só leva texto), e a
+  mensagem termina lembrando disso.
 - Futuro: publicar o projeto (GitHub Pages) para a cliente receber o link.
 - Futuro (talvez): guardar as anamneses num serviço. São dados de saúde (LGPD).
 - Painel (index.html), estrutura do layout da analista: topo com a marca

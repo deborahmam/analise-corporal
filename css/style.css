@@ -346,6 +346,24 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Orientações das fotos e do vídeo */
+.orientacoes h3 {
+  margin-top: var(--space-4);
+}
+
+.orientacoes p,
+.orientacoes ul {
+  margin-top: var(--space-2);
+}
+
+.orientacoes ul {
+  padding-left: var(--space-5);
+}
+
+.orientacoes li + li {
+  margin-top: var(--space-1);
+}
+
 .aviso {
   font-size: 14px;
   line-height: 20px;
