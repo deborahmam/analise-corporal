@@ -5,7 +5,7 @@ Psicopata, Masoquista, Rígido) em 6 partes do corpo (Cabeça, Olhos, Boca,
 Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
 
 ## Quem está programando
-- Sou iniciante em front-end: terminei JavaScript e estou montando meu primeiro projeto de portfólio.
+- Sou iniciante em front-end: terminei JavaScript e este é um projeto do meu portfólio.
 - Explique cada mudança em português simples antes de aplicar.
 - Faça uma etapa por vez e pare para eu testar.
 

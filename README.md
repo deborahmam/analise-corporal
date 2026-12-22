@@ -2,9 +2,13 @@
 
 Aplicação web para apoiar uma analista corporal no atendimento: a cliente responde uma anamnese pelo celular, e a analista pontua cinco traços de caráter em seis partes do corpo, vê as porcentagens em gráfico e gera um relatório em PDF.
 
-Feito só com **HTML, CSS e JavaScript puro**, sem frameworks e sem etapa de build. É o meu primeiro projeto de portfólio em front-end.
+Feito só com **HTML, CSS e JavaScript puro**, sem frameworks e sem etapa de build. Projeto do meu portfólio em front-end, criado a partir de um problema real do meu trabalho como analista corporal.
 
 **Ver online:** [painel](https://deborahmam.github.io/analise-corporal/) · [anamnese](https://deborahmam.github.io/analise-corporal/anamnese.html)
+
+![Pontuação por região, com o Mapa de Caracteres ao lado](img/painel.png)
+
+![Resultado com o gráfico de barras e os totais por traço](img/resultado.png)
 
 > A versão publicada usa apenas **textos de exemplo**. Os textos reais do método ficam fora do repositório.
 
@@ -35,7 +39,11 @@ Feito só com **HTML, CSS e JavaScript puro**, sem frameworks e sem etapa de bui
 - **Acessibilidade:** abas com ARIA e navegação por setas, `label` em todo campo, foco visível, `role="status"` para avisos e respeito a `prefers-reduced-motion`.
 - **Mobile first,** com pontos de quebra em 680, 1100 e 1200 px.
 - **Privacidade:** nada é enviado para servidor; a foto de rosto aparece só na tela e não é salva.
-- **Testes:** as contas foram conferidas contra as fórmulas originais em todas as combinações possíveis de 60 pontos.
+- **Conferência das contas:** durante o desenvolvimento, um script comparou o resultado dos indicadores com as fórmulas originais em todas as combinações possíveis de totais. Esse script não está no repositório porque usa as fórmulas reais do método.
+
+## Como foi feito
+
+Desenvolvido com apoio de IA. O levantamento do problema, as regras e as decisões são meus, assim como a revisão e os testes.
 
 ## Como rodar no computador
 
