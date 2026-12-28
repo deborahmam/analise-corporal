@@ -364,6 +364,37 @@ textarea {
   margin-top: var(--space-1);
 }
 
+/* Modelos de foto: uma coluna no celular, duas lado a lado a partir de 680px */
+.modelos-foto {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.modelos-foto figure {
+  margin: 0;
+}
+
+.modelos-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sand-300);
+  border-radius: var(--radius-md);
+}
+
+.modelos-foto figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (min-width: 680px) {
+  .modelos-foto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Faixa da versão de demonstração da anamnese */
 .aviso-demonstracao {
   margin-top: var(--space-3);

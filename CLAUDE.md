@@ -35,7 +35,7 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   O número real fica em config/contato.json ({"whatsapp": "55..."}), fora do Git.
   Sem o arquivo (GitHub Pages), usa um número fictício e mostra "versão de
   demonstração". A anamnese real para as clientes fica fora do GitHub (ex.: VPS).
-- Antes do botão de envio, o cartão "Fotos e vídeo" (5 fotos + vídeo do rosto:
+- Antes do botão de envio, o cartão "Fotos e vídeo" (6 fotos do rosto, 4 do corpo, imagens de modelo em img/ + vídeo do rosto:
   sério 5 s, sorrindo 5 s, sério). Texto da analista, não do método. A cliente
   manda as fotos e o vídeo na mesma conversa (o link wa.me só leva texto), e a
   mensagem termina lembrando disso.

@@ -10,3 +10,8 @@ config/contato.json
 # Materiais do método (PDFs): não vão para o Git
 docs/
 analises-*.json
+
+# Originais das imagens de orientação (a de rosto tem o nome da analista)
+img/Orienta*
+img/Guia de Vestimentas*
+img/Guia de Fotografias*
