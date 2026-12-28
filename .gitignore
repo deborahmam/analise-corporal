@@ -15,3 +15,7 @@ analises-*.json
 img/Orienta*
 img/Guia de Vestimentas*
 img/Guia de Fotografias*
+
+# Pasta para publicar a anamnese real (tem o número de WhatsApp): nunca vai para o Git
+anamnese-publicar/
+anamnese-publicar.zip

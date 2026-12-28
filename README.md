@@ -23,6 +23,7 @@ Feito só com **HTML, CSS e JavaScript puro**, sem frameworks e sem etapa de bui
 - O número de destino fica em `config/contato.json`, fora do repositório. Sem ele, a página funciona como demonstração, com um número fictício.
 
 ### Painel da analista (`index.html`)
+- **Colar anamnese:** a analista cola a mensagem do WhatsApp e o painel preenche os dados da cliente sozinho.
 - **Pontuação em abas:** seis regiões do corpo e, em cada uma, cinco traços, com o guia de observação de cada combinação.
 - **Regra da soma:** cada região distribui exatamente 10 pontos. Se a soma não fecha, um painel de revisão impede de seguir.
 - **Mapa de Caracteres:** porcentagens parciais ao lado do cartão, atualizadas a cada região completa.
@@ -79,6 +80,7 @@ js/
   analises.js       rascunho, salvar e lista
   copia.js          cópia de segurança em arquivo
   anamnese.js       envio da anamnese pelo WhatsApp
+  colar-anamnese.js lê a mensagem da anamnese no painel
 ```
 
 ## Aviso

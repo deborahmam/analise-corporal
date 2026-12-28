@@ -90,8 +90,14 @@
           </div>
         </fieldset>
 
+        <!-- Preenche a anamnese com a mensagem que a cliente mandou (js/colar-anamnese.js) -->
+        <div class="campo colar-anamnese">
+          <button type="button" id="botao-colar-anamnese" class="botao botao-secundario">Colar anamnese do WhatsApp</button>
+          <p id="colar-aviso" class="status" role="status"></p>
+        </div>
+
         <!-- Só a anamnese abre e fecha: clique no título. Para começar aberta, use <details open> -->
-        <details class="recolhivel">
+        <details id="area-anamnese" class="recolhivel">
           <summary class="recolhivel-titulo">
             <h3>Anamnese</h3>
             <span class="seta" aria-hidden="true"></span>
@@ -158,6 +164,18 @@
     <dialog id="dialogo-foto" class="dialogo-foto" aria-label="Foto de rosto ampliada">
       <img id="foto-ampliada" alt="Foto de rosto da cliente, ampliada">
       <button type="button" id="botao-fechar-foto" class="botao botao-secundario">Fechar</button>
+    </dialog>
+
+    <!-- Colar a anamnese do WhatsApp -->
+    <dialog id="dialogo-colar" class="dialogo-colar" aria-labelledby="titulo-colar">
+      <h2 id="titulo-colar">Colar anamnese</h2>
+      <label for="texto-colado">Copie no WhatsApp a mensagem inteira da cliente e cole aqui:</label>
+      <textarea id="texto-colado" rows="10"></textarea>
+      <p id="colar-mensagem" class="status erro" role="status"></p>
+      <div class="dialogo-botoes">
+        <button type="button" id="botao-preencher" class="botao">Preencher</button>
+        <button type="button" id="botao-cancelar-colar" class="botao botao-secundario">Cancelar</button>
+      </div>
     </dialog>
 
     <!-- Análise por região. As abas, os textos e as notas são preenchidos pelo app.js -->

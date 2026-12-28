@@ -1,6 +1,7 @@
 import { carregarConfiguracao } from './config.js';
 import { somarParte, situacaoDaParte } from './calculos.js';
 import { iniciarFoto, limparFoto } from './foto.js';
+import { iniciarColarAnamnese } from './colar-anamnese.js';
 import { ativarSetasNasAbas, marcarAbaAberta } from './abas.js';
 import { desenharResultado } from './resultado.js';
 import { mostrarIndicadores } from './indicadores.js';
@@ -498,6 +499,7 @@ function contarCompletas(pontosSalvos) {
 
 async function iniciar() {
   iniciarFoto(); // a foto funciona mesmo se a configuração falhar
+  iniciarColarAnamnese();
 
   try {
     const { dados, origem } = await carregarConfiguracao();

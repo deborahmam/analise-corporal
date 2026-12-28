@@ -39,6 +39,12 @@ Tronco, Quadril, Pernas), ver as porcentagens em gráfico e gerar um PDF.
   sério 5 s, sorrindo 5 s, sério). Texto da analista, não do método. A cliente
   manda as fotos e o vídeo na mesma conversa (o link wa.me só leva texto), e a
   mensagem termina lembrando disso.
+- Anamnese real publicada no Netlify (pasta anamnese-publicar/ e o .zip, fora do Git).
+  A VPS não é usada: o CRM OilHub está no ar lá.
+- Painel: botão "Colar anamnese do WhatsApp" (js/colar-anamnese.js) lê a mensagem
+  e preenche nome, versão do texto e campos da anamnese. Perguntas pelo número
+  (1. a 7.). A idade vai na primeira linha de Observações. Pergunta antes de
+  substituir outra cliente aberta. Se o formato da mensagem mudar, ajustar os dois.
 - Futuro: publicar o projeto (GitHub Pages) para a cliente receber o link.
 - Futuro (talvez): guardar as anamneses num serviço. São dados de saúde (LGPD).
 - Painel (index.html), estrutura do layout da analista: topo com a marca

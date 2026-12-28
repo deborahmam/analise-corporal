@@ -711,6 +711,38 @@ textarea.campo-curto {
   margin-top: var(--space-4);
 }
 
+/* Janela "Colar anamnese" */
+.dialogo-colar {
+  margin: auto;
+  width: min(90vw, 640px);
+  padding: var(--space-5);
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-drawer);
+}
+
+.dialogo-colar::backdrop {
+  background-color: var(--overlay);
+}
+
+.dialogo-colar label {
+  display: block;
+  margin-top: var(--space-3);
+}
+
+.dialogo-colar textarea {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.dialogo-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
 /* ---------- Análise por região ---------- */
 .etapa {
   margin-top: var(--space-6);
